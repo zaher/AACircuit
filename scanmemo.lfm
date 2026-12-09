@@ -1,9 +1,9 @@
-object sresult: Tsresult
+object ScanResultForm: TScanResultForm
   Left = 436
   Top = 300
   Width = 387
   Height = 243
-  Caption = 'Mehrere Symbole überlagert, bitte auswنhlen...'
+  Caption = 'Multiple symbols overlaid, please select...'
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11

@@ -18,50 +18,50 @@ type
     SaveDialog1: TSaveDialog;
     MainMenu1: TMainMenu;
     DF1: TMenuItem;
-    Bearbeiten1: TMenuItem;
+    Edit1: TMenuItem;
     Info1: TMenuItem;
-    Neu1: TMenuItem;
+    New1: TMenuItem;
     N1: TMenuItem;
-    ffnen1: TMenuItem;
-    Speichernunter1: TMenuItem;
+    Open1: TMenuItem;
+    SaveAs1: TMenuItem;
     N2: TMenuItem;
-    Beenden1: TMenuItem;
-    Symbolbiliothekbearbeiten1: TMenuItem;
-    Symbolbibliothekneuladen1: TMenuItem;
+    Exit1: TMenuItem;
+    EditSymbolLibrary1: TMenuItem;
+    ReloadSymbolLibrary1: TMenuItem;
     SBar: TStatusBar;
     N5: TMenuItem;
     UnDo1: TMenuItem;
     N6: TMenuItem;
     N6a: TMenuItem;
-    neuzeichnen1: TMenuItem;
+    Redraw1: TMenuItem;
     N8: TMenuItem;
-    Circuitffnen1: TMenuItem;
-    Circuitspeichernunter1: TMenuItem;
+    OpenCircuit1: TMenuItem;
+    SaveCircuitAs1: TMenuItem;
     SaveAAC: TSaveDialog;
     openaac: TOpenDialog;
     N9: TMenuItem;
-    Sprache1: TMenuItem;
+    Language1: TMenuItem;
     Symbol1: TMenuItem;
-    N90rechtsdrehen1: TMenuItem;
-    Symbolvertikalspiegelns1: TMenuItem;
+    Rotate90Right1: TMenuItem;
+    FlipSymbolVertical1: TMenuItem;
     PrintDialog1: TPrintDialog;
     N7: TMenuItem;
-    Drucken1: TMenuItem;
+    Print1: TMenuItem;
     Blink: TTimer;
-    Zwischenablage1: TMenuItem;
-    ganzeZeichnungindieZwischenablagekopieren1: TMenuItem;
+    Clipboard1: TMenuItem;
+    CopyWholeDrawingToClipboard1: TMenuItem;
     N3: TMenuItem;
-    ASCIIauseinerDateiladenundPASTE1: TMenuItem;
-    ZwischenablageaufdieZeichenflchekopieren1: TMenuItem;
+    ASCIILoadFileAndPaste1: TMenuItem;
+    CopyClipboardToDrawing1: TMenuItem;
     N4: TMenuItem;
     CommandsExpertsonly1: TMenuItem;
-    Druckereinstellungen1: TMenuItem;
+    PrinterSetup1: TMenuItem;
     SelectFont1: TMenuItem;
     FontDialog1: TFontDialog;
     openASC: TOpenDialog;
     N10: TMenuItem;
-    IMPORTascLTSpice1: TMenuItem;
-    AutoLineconfigurieren1: TMenuItem;
+    ImportASCtoLTSpice1: TMenuItem;
+    AutoLineConfig1: TMenuItem;
     Help1: TMenuItem;
     licenceandcredits1: TMenuItem;
     aboutAACircuit1: TMenuItem;
@@ -133,10 +133,10 @@ type
     procedure bcompClick(Sender: TObject);
     procedure FormPaint(Sender: TObject);
     procedure TempCharButtonClick(Sender: TObject);
-    procedure Beenden1Click(Sender: TObject);
-    procedure Speichernunter1Click(Sender: TObject);
-    procedure Neu1Click(Sender: TObject);
-    procedure ffnen1Click(Sender: TObject);
+    procedure Exit1Click(Sender: TObject);
+    procedure SaveAs1Click(Sender: TObject);
+    procedure New1Click(Sender: TObject);
+    procedure Open1Click(Sender: TObject);
     procedure srClick(Sender: TObject);
     procedure ssClick(Sender: TObject);
     procedure lb1Click(Sender: TObject);
@@ -145,27 +145,27 @@ type
     procedure DeleteRowBClick(Sender: TObject);
     procedure DeleteColBClick(Sender: TObject);
     procedure UnDo1Click(Sender: TObject);
-    procedure neuzeichnen1Click(Sender: TObject);
-    procedure Circuitspeichernunter1Click(Sender: TObject);
-    procedure Circuitffnen1Click(Sender: TObject);
+    procedure Redraw1Click(Sender: TObject);
+    procedure SaveCircuitAs1Click(Sender: TObject);
+    procedure OpenCircuit1Click(Sender: TObject);
     procedure moveBClick(Sender: TObject);
     procedure SpeedButton7Click(Sender: TObject);
     procedure SpeedButton8Click(Sender: TObject);
     procedure PaintBox1Paint(Sender: TObject);
     procedure e1Click(Sender: TObject);
-    procedure spracheclick(Sender: TObject);
+    procedure languageclick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
-    procedure Drucken1Click(Sender: TObject);
+    procedure Print1Click(Sender: TObject);
     procedure BlinkTimer(Sender: TObject);
     procedure editModeBClick(Sender: TObject);
     procedure TextmodeBClick(Sender: TObject);
     procedure pasteclipBClick(Sender: TObject);
     procedure CommandsExpertsonly1Click(Sender: TObject);
     procedure loadpasteBClick(Sender: TObject);
-    procedure Druckereinstellungen1Click(Sender: TObject);
+    procedure PrinterSetup1Click(Sender: TObject);
     procedure selectBClick(Sender: TObject);
-    procedure IMPORTascLTSpice1Click(Sender: TObject);
+    procedure ImportASCtoLTSpice1Click(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure ListBox1KeyPress(Sender: TObject; var Key: Char);
     procedure SpeedButton1Click(Sender: TObject);
@@ -173,7 +173,7 @@ type
     procedure SpeedButton5Click(Sender: TObject);
     procedure SpeedButton4Click(Sender: TObject);
     procedure SpeedButton11Click(Sender: TObject);
-    procedure AutoLineconfigurieren1Click(Sender: TObject);
+    procedure AutoLineConfig1Click(Sender: TObject);
     procedure Help1Click(Sender: TObject);
     procedure licenceandcredits1Click(Sender: TObject);
     procedure visitHomepage1Click(Sender: TObject);
@@ -231,18 +231,18 @@ var
   PickPoints: PPickpoint;
   mainForm: TmainForm;
   Text_Editor: TText_edit;
-  matrix: array[0..199, 0..69] of Byte; //damit bei ILine nicht Bereichsüberschreitung
+  matrix: array[0..199, 0..69] of Byte; // prevent out-of-bounds for ILine
   Comp: array[1..60, 1..4, 0..8, 0..5] of Byte;
   tempcomp: array[0..8, 0..5] of Byte;
   tempchar: Byte;
-  mausx, mausy: Byte;
+  mouseX, mouseY: Byte;
   showori, showcomp, extentx, extenty: Byte;
-  NLine, ersterLPunkt, zweiterLPunkt, charmode, textmode, compmode, movemode, rectmode, ersterRPunkt, Iline, DLine, editmode, pastemode, selectmode: Boolean;
+  NLine, firstPoint1, secondPoint1, charmode, textmode, compmode, movemode, rectmode, rectFirstPoint, Iline, DLine, editmode, pastemode, selectmode: Boolean;
   linex1, linex2, liney1, liney2, rectx, recty: Byte;
-  temptext: String;
+  tempText: String;
   insertCol, insertROW, deleteCOL, deleteROW: Boolean;
-  mausxsave, mausysave, eraser, sprache, NLinechar: Byte;
-  edited, FirstImport, gespiegelt: Boolean;
+  mouseXSave, mouseYSave, eraser, language, normalLineChar: Byte;
+  edited, FirstImport, mirrored: Boolean;
   selectbox: Tselectbox;
   MatrixX, MatrixY: Byte;
 
@@ -411,10 +411,10 @@ end;
 procedure mboxrefresh;
 //box wie sie bei rect oder select entsteht überschreiben
 begin
-  mrectrefresh(rectx, recty, mausxsave, recty);
-  mrectrefresh(rectx, mausysave, mausxsave, mausysave);
-  mrectrefresh(rectx, recty, rectx, mausysave);
-  mrectrefresh(mausxsave, recty, mausxsave, mausysave);
+  mrectrefresh(rectx, recty, mouseXSave, recty);
+  mrectrefresh(rectx, mouseYSave, mouseXSave, mouseYSave);
+  mrectrefresh(rectx, recty, rectx, mouseYSave);
+  mrectrefresh(mouseXSave, recty, mouseXSave, mouseYSave);
 end;
 
 procedure PlaceEditorText;
@@ -433,19 +433,19 @@ end;
 procedure modeChangeRefresh;
 begin
   if compmode then
-    mrectrefresh(mausxsave, mausysave, mausxsave + compx, mausysave + compy);
-  if (not ersterLpunkt) and (Iline or Dline or NLine) then
-    mrectrefresh(linex1, liney1, mausx, mausy);
-  if (not ersterRpunkt) and (rectmode or selectmode) then
+    mrectrefresh(mouseXSave, mouseYSave, mouseXSave + compx, mouseYSave + compy);
+  if (not firstPoint1) and (Iline or Dline or NLine) then
+    mrectrefresh(linex1, liney1, mouseX, mouseY);
+  if (not rectFirstPoint) and (rectmode or selectmode) then
     mboxrefresh;
   if (InsertRow or deleteRow) then
-    mrectrefresh(0, mausysave, matrixX, mausysave + 1);
+    mrectrefresh(0, mouseYSave, matrixX, mouseYSave + 1);
   if (InsertCol or deleteCol) then
-    mrectrefresh(mausXsave, 0, mausXsave + 1, MatrixY);
+    mrectrefresh(mouseXSave, 0, mouseXSave + 1, MatrixY);
   if textmode then
-    mrectrefresh(mausXsave, MausySave, MausxSave + length(MainForm.textedit.Text), Mausysave);
+    mrectrefresh(mouseXSave, mouseYSave, mouseXSave + length(MainForm.textedit.Text), mouseYSave);
   if charmode then
-    mrectrefresh(MausXSave, MausYsave, MausXsave, MausYsave);
+    mrectrefresh(mouseXSave, mouseYSave, mouseXSave, mouseYSave);
   if editmode then
     PlaceEditorText;
 end;
@@ -471,10 +471,10 @@ begin
   compmode := False;
   movemode := False;
   NLine := False;
-  ersterLpunkt := False;
-  zweiterLpunkt := False;
+  firstPoint1 := False;
+  secondPoint1 := False;
   rectmode := False;
-  ersterRpunkt := False;
+  rectFirstPoint := False;
   ILine := False;
   DLine := False;
   Editmode := False;
@@ -504,21 +504,21 @@ procedure copyselectbox;
 var
   x, y: Byte;
   temp: Byte;
-  stringpuffer: String;
+  stringBuffer: String;
 begin
   //showmessage('select left:'+inttostr(selectbox.left)+' top:'+inttostr(selectbox.top)+' right:'+inttostr(selectbox.right)+' bottom:'+inttostr(selectbox.bottom));
-  ClipBForm.ClipBMemo.Clear;
+  ClipboardForm.ClipboardMemo.Clear;
   for y := selectbox.Top to selectbox.Bottom do
   begin
-    stringpuffer := '';
+    stringBuffer := '';
     for x := selectbox.Left to selectbox.Right do
     begin
       temp := matrix[x, y];
       if temp = 0 then
         temp := 32;
-      stringpuffer := stringpuffer + chr(temp);
+      stringBuffer := stringBuffer + chr(temp);
     end;
-    ClipBForm.clipBmemo.Lines.Add(stringpuffer);  //temp);
+    ClipboardForm.ClipboardMemo.Lines.Add(stringBuffer);  //temp);
   end;
   //selectbox.filled:=True;
   //selectmode:=false;
@@ -526,7 +526,7 @@ begin
   //MainForm.PaintBox1MouseMove(MainForm,[],1,1);
 end;
 
-procedure getcompdata(const memoline: Shortstring; var memocomp, memoori, mx, my: Byte; var gespiegeltchar: Char);
+procedure getcompdata(const memoline: Shortstring; var memocomp, memoori, mx, my: Byte; var mirroredChar: Char);
 var
   scan, lastscan: Byte;
   temp: Shortstring;
@@ -565,10 +565,10 @@ begin
     lastscan := scan;
     while (memoline[scan] <> ',') and (scan <= length(memoline)) do
       Inc(scan);
-    gespiegeltchar := memoline[lastscan];
+    mirroredChar := memoline[lastscan];
   except
     on EConvertError do
-      ShowMessage(memoline + ' ist kein gültiges Zeichen-Kommando...');
+      ShowMessage(memoline + ' is not a valid character command...');
   end;
 end;
 
@@ -674,11 +674,11 @@ end;
 
 procedure DrawfromClipBMemo(const mx, my: Byte);
 var
-  zeile: Word;
+  lineIndex: Word;
 begin
-  for zeile := 0 to ClipBForm.ClipBMemo.Lines.Count do
+  for lineIndex := 0 to ClipboardForm.ClipboardMemo.Lines.Count do
   begin
-    DrawText(ClipBForm.ClipBMemo.Lines[zeile], mx, my + zeile);
+    DrawText(ClipboardForm.ClipboardMemo.Lines[lineIndex], mx, my + lineIndex);
   end;
 end;
 
@@ -1043,8 +1043,8 @@ begin
         matrix[left, temp] := Ord(p_char);
     end;
   //Eckzeichen
-  if ((dir = 0) and (abs(dy) > 0)) or ((dir = 1) and (abs(dx) > 0)) then  //gibt es überhaupt eine ecke?
-    // If (abs(dx)>0) Then  //gibt es überhaupt eine ecke?
+  if ((dir = 0) and (abs(dy) > 0)) or ((dir = 1) and (abs(dx) > 0)) then  // is there even a corner?
+    // If (abs(dx)>0) Then  // is there even a corner?
   begin
     MainForm.paintbox1.Canvas.TextOut(left * extentx, top * extenty, chr(corner_char));
     if toArray then
@@ -1472,18 +1472,18 @@ procedure comppaint(x, y: Byte; toArray: Boolean);
 var
   mx, my, temp, right, bottom: Byte;
 begin
-  if (mausx >= 0) and (mausx < matrixx) and (mausy >= 0) and (mausy < matrixy) then
+  if (mouseX >= 0) and (mouseX < matrixx) and (mouseY >= 0) and (mouseY < matrixy) then
   begin
-    right := mausx + compx - 1;
-    bottom := mausy + compy - 1;
+    right := mouseX + compx - 1;
+    bottom := mouseY + compy - 1;
     if right >= matrixX then
       right := MatrixX - 1;
     if bottom >= matrixY then
       bottom := MatrixY - 1;
-    for mx := mausx to right do
-      for my := mausy to bottom do
+    for mx := mouseX to right do
+      for my := mouseY to bottom do
       begin
-        temp := tempcomp[mx - mausx, my - mausy];
+        temp := tempcomp[mx - mouseX, my - mouseY];
         if temp > 0 then
           MainForm.paintbox1.Canvas.TextOut(mx * extentx, my * extenty, chr(temp));
         if toArray and (temp > 0) and (mx < MatrixX) and (my < MatrixY) then
@@ -1496,7 +1496,7 @@ procedure ApplySelectionCommand;
 var
   mlindex: Byte;
   memocomp, memoori, mx, my, mx2, my2: Byte;
-  gespiegeltchar: Char;
+  mirroredChar: Char;
   compfound, linefound, textfound, charfound, rectfound, found, p1inRect, p2inRect: Boolean;
   mline, Text, linetyp: shortstring;
   moveVektorX, moveVektorY: Integer;
@@ -1518,7 +1518,7 @@ begin
       if copy(mline, 1, 5) = 'comp:' then
       begin
         compfound := True;
-        getcompdata(mline, memocomp, memoori, mx, my, gespiegeltchar);
+        getcompdata(mline, memocomp, memoori, mx, my, mirroredChar);
       end;
       if (copy(mline, 1, 5) = 'line:') or (copy(mline, 1, 5) = 'MagL:') or (copy(mline, 1, 5) = 'DirL:') then
       begin
@@ -1567,7 +1567,7 @@ begin
           // commandF.memo2.Lines.Delete(mlindex);
           if compfound then
             mline := ('comp:' + IntToStr(memocomp) + ',' + IntToStr(memoori) + ',' +
-              IntToStr(mx) + ',' + IntToStr(my) + ',' + gespiegeltchar + ',' + MainForm.Listbox1.Items[memocomp - 1]); // comp[showcomp,showori,x,y]
+              IntToStr(mx) + ',' + IntToStr(my) + ',' + mirroredChar + ',' + MainForm.Listbox1.Items[memocomp - 1]); // comp[showcomp,showori,x,y]
           if linefound then
             mline := (linetyp + IntToStr(memocomp) + ',' + IntToStr(mx) + ',' + IntToStr(my) + ',' + IntToStr(mx2) + ',' + IntToStr(my2));
           if rectfound then
@@ -1583,7 +1583,7 @@ begin
         end;
       end;
     end;
-  MainForm.neuzeichnen1Click(selectform);
+  MainForm.Redraw1Click(SelectForm);
   mainForm.selectBClick(MainForm);
 end;
 
@@ -1609,7 +1609,7 @@ begin
       mboxrefresh;
     end;
   end;
-  if selectbox.rect_coord and selectbox.target_coord //start und ziel definiert
+  if selectbox.rect_coord and selectbox.target_coord //start und targetFile definiert
   then
     ApplySelectionCommand;
 end;
@@ -1618,13 +1618,13 @@ procedure circuitscan(x, y: Byte; Sender: TObject);
 var
   mlindex: Byte;
   memocomp, memoori, mx, my, mx2, my2, modalindex, scan, delindex: Byte;
-  gespiegeltchar: Char;
+  mirroredChar: Char;
   found, morefound, compfound, linefound, textfound: Boolean;
   LBline, mline, Text: shortstring;
 begin
   found := False;
   morefound := False;
-  sresult.LB.Clear;
+  ScanResultForm.LB.Clear;
   modalindex := 0;
   MainForm.paintbox1.Canvas.font.Color := clred;
   if commandF.memo2.Lines.Count > 0 then
@@ -1638,7 +1638,7 @@ begin
       if copy(mline, 1, 5) = 'comp:' then
       begin
         compfound := True;
-        getcompdata(mline, memocomp, memoori, mx, my, gespiegeltchar);
+        getcompdata(mline, memocomp, memoori, mx, my, mirroredChar);
       end;
       if copy(mline, 1, 5) = 'line:' then
       begin
@@ -1654,21 +1654,21 @@ begin
       if (mx = x) and (my = y) and (compfound or linefound or textfound) then
       begin
         if compfound then
-          sresult.LB.Items.add('Item:' + IntToStr(mlindex) + ': ' + MainForm.listbox1.items[memocomp - 1]);
+          ScanResultForm.LB.Items.add('Item:' + IntToStr(mlindex) + ': ' + MainForm.listbox1.items[memocomp - 1]);
         if Linefound then
-          sresult.LB.Items.add('Line:' + IntToStr(mlindex) + ': ' + chr(memocomp));
+          ScanResultForm.LB.Items.add('Line:' + IntToStr(mlindex) + ': ' + chr(memocomp));
         if textfound then
-          sresult.LB.Items.add('text:' + IntToStr(mlindex) + ': ' + Text);
+          ScanResultForm.LB.Items.add('text:' + IntToStr(mlindex) + ': ' + Text);
         if found = True then
-          morefound := True;    //mehrere überlagerte gefunden
+          morefound := True;    // multiple overlapping found
         found := True;
         //showmessage(inttostr(memocomp)+' gefunden');
 
       end;
     end;
 
-  if morefound and (sresult.ShowModal = mrOk) then
-    modalindex := sresult.LB.ItemIndex;
+  if morefound and (ScanResultForm.ShowModal = mrOk) then
+    modalindex := ScanResultForm.LB.ItemIndex;
   if found and not morefound then
     modalindex := 0;
 
@@ -1676,7 +1676,7 @@ begin
   if found or morefound then
   begin
     // showmessage(inttostr(modalindex));
-    LBline := sresult.LB.items[modalindex];
+    LBline := ScanResultForm.LB.items[modalindex];
     compfound := (copy(LBLine, 1, 4) = 'Item');
     linefound := (copy(LBLine, 1, 4) = 'Line');
     textfound := (copy(LBLine, 1, 4) = 'text');
@@ -1686,24 +1686,24 @@ begin
     delindex := StrToInt(copy(LBLine, 6, scan - 6));
 
     if compfound then
-      getcompdata(commandF.memo2.Lines[delindex], memocomp, memoori, mx, my, gespiegeltchar);
+      getcompdata(commandF.memo2.Lines[delindex], memocomp, memoori, mx, my, mirroredChar);
     if linefound then
       getlinedata(commandF.memo2.Lines[delindex], memocomp, mx, my, mx2, my2);
     if textfound then
       gettextdata(commandF.memo2.Lines[delindex], Text, mx, my);
 
     commandF.memo2.Lines.Delete(delindex);
-    MainForm.neuzeichnen1Click(Sender);
+    MainForm.Redraw1Click(Sender);
 
     if compfound then
     begin
       MainForm.ListBox1.ItemIndex := memocomp - 1;
       showori := memoori;
       MainForm.ListBox1Click(Sender);
-      if gespiegeltchar = 's' then
-        gespiegelt := True;
+      if mirroredChar = 's' then
+        mirrored := True;
     end;
-    if linefound then      // wieder die ursprüngliche Linie wنhlen
+    if linefound then      // select the original line again
     begin
       case memocomp of
         0: mainform.lb1.Click;
@@ -1722,169 +1722,169 @@ end;
 procedure TmainForm.PaintBox1MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 var
   mx, my: Byte;
-  zeile: Byte;
-  gespiegeltchar: Char;
+  lineIndex: Byte;
+  mirroredChar: Char;
 begin
   if (x >= 0) and (y >= 0) and (x < PaintBox1.Width) and (y < PaintBox1.Height) then
   begin
     edited := True;
-    mausx := trunc(x / extentx);
-    mausy := trunc(y / extenty);
-    if mausx > matrixX then
-      mausX := matrixX;
-    if mausy > matrixY then
-      mausY := matrixy;
+    mouseX := trunc(x / extentx);
+    mouseY := trunc(y / extenty);
+    if mouseX > matrixX then
+      mouseX := matrixX;
+    if mouseY > matrixY then
+      mouseY := matrixy;
     if editmode then
     begin
       //alte EditCursor Position überschreiben
       PlaceEditorText;
       mRectRefresh(Text_Editor.x, Text_Editor.y, Text_Editor.x, Text_Editor.y);
-      Text_Editor.x := mausx;
-      Text_Editor.Y := mausY;
-      Text_Editor.left := mausx;
+      Text_Editor.x := mouseX;
+      Text_Editor.Y := mouseY;
+      Text_Editor.left := mouseX;
     end;
     if rectmode and (button = mbright) then
     begin
-      neuzeichnen1Click(Sender);
-      ersterRpunkt := True;
+      Redraw1Click(Sender);
+      rectFirstPoint := True;
     end;
     if ((ILine or Dline or NLine) and (button = mbright)) then
     begin
-      //neuzeichnen1Click(sender);
+      //Redraw1Click(sender);
       modeChangeRefresh;
       //mrefresh;
-      ersterLpunkt := True;
-      zweiterlpunkt := False;
+      firstPoint1 := True;
+      secondPoint1 := False;
     end;
     if compmode and (button = mbright) then
     begin
       mainForm.srClick(Sender);
-      MainForm.PaintBox1MouseMove(MainForm, [], mausx * extentx, mausy * extenty);
+      MainForm.PaintBox1MouseMove(MainForm, [], mouseX * extentx, mouseY * extenty);
     end;
     if button = mbleft then
     begin
-      if compmode and (mausx < MatrixX) and (mausy < Matrixy) then
+      if compmode and (mouseX < MatrixX) and (mouseY < Matrixy) then
       begin
-        if gespiegelt then
-          gespiegeltchar := 's'
+        if mirrored then
+          mirroredChar := 's'
         else
-          gespiegeltchar := 'n';
-        comppaint(mausx, mausy, True);
+          mirroredChar := 'n';
+        comppaint(mouseX, mouseY, True);
         commandF.memo2.Lines.Add('comp:' + IntToStr(showcomp) + ',' + IntToStr(showori) + ',' +
-          IntToStr(mausx) + ',' + IntToStr(mausy) + ',' + gespiegeltchar + ',' + Listbox1.Items[showcomp - 1]); // comp[showcomp,showori,x,y]
-        gridrasterrect(mausx, mausy, mausx + compx, mausy + compy);
+          IntToStr(mouseX) + ',' + IntToStr(mouseY) + ',' + mirroredChar + ',' + Listbox1.Items[showcomp - 1]); // comp[showcomp,showori,x,y]
+        gridrasterrect(mouseX, mouseY, mouseX + compx, mouseY + compy);
       end;
       if charmode then
       begin
-        matrix[mausx, mausy] := TempChar;
-        commandF.memo2.Lines.Add('char:' + IntToStr(tempchar) + ',' + IntToStr(mausx) + ',' + IntToStr(mausy));
+        matrix[mouseX, mouseY] := TempChar;
+        commandF.memo2.Lines.Add('char:' + IntToStr(tempchar) + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY));
       end;
-      if textmode and (mausx + length(temptext) < MatrixX) then
+      if textmode and (mouseX + length(tempText) < MatrixX) then
       begin
-        for mx := mausx to mausx + length(temptext) - 1 do
-          matrix[mx, mausy] := Ord(temptext[mx - mausx + 1]);
-        commandF.memo2.Lines.Add('text:' + temptext + ',' + IntToStr(mausx) + ',' + IntToStr(mausy));
+        for mx := mouseX to mouseX + length(tempText) - 1 do
+          matrix[mx, mouseY] := Ord(tempText[mx - mouseX + 1]);
+        commandF.memo2.Lines.Add('text:' + tempText + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY));
       end;
 
       if insertROW then
       begin
         for mx := 0 to matrixx - 1 do
         begin
-          for my := matrixY - 1 downto mausy + 1 do
+          for my := matrixY - 1 downto mouseY + 1 do
             matrix[mx, my] := matrix[mx, my - 1];
-          matrix[mx, mausy] := 0;
+          matrix[mx, mouseY] := 0;
         end;
-        commandF.memo2.Lines.Add('IROW:' + IntToStr(mausy));
-        mrectrefresh(0, mausy, MatrixX - 1, MatrixY - 1);
+        commandF.memo2.Lines.Add('IROW:' + IntToStr(mouseY));
+        mrectrefresh(0, mouseY, MatrixX - 1, MatrixY - 1);
       end;
       if deleteROW then
       begin
         for mx := 0 to matrixx - 1 do
         begin
-          for my := mausy to matrixY - 2 do
+          for my := mouseY to matrixY - 2 do
             matrix[mx, my] := matrix[mx, my + 1];
           matrix[mx, matrixY - 1] := 0;
         end;
-        commandF.memo2.Lines.Add('DROW:' + IntToStr(mausy));
-        mrectrefresh(0, mausy, MatrixX - 1, MatrixY - 1);
+        commandF.memo2.Lines.Add('DROW:' + IntToStr(mouseY));
+        mrectrefresh(0, mouseY, MatrixX - 1, MatrixY - 1);
       end;
       if insertCOL then
       begin
         for my := 0 to matrixY - 1 do
         begin
-          for mx := matrixX - 1 downto mausX + 1 do
+          for mx := matrixX - 1 downto mouseX + 1 do
             matrix[mx, my] := matrix[mx - 1, my];
-          matrix[mausx, my] := 0;
+          matrix[mouseX, my] := 0;
         end;
-        commandF.memo2.Lines.Add('ICOL:' + IntToStr(mausx));
-        mrectrefresh(mausx, 0, MatrixX - 1, MatrixY - 1);
+        commandF.memo2.Lines.Add('ICOL:' + IntToStr(mouseX));
+        mrectrefresh(mouseX, 0, MatrixX - 1, MatrixY - 1);
       end;
       if deleteCOL then
       begin
         for my := 0 to matrixY - 1 do
         begin
-          for mx := mausX to matrixX - 2 do
+          for mx := mouseX to matrixX - 2 do
             matrix[mx, my] := matrix[mx + 1, my];
           matrix[matrixX - 1, my] := 0;
         end;
-        commandF.memo2.Lines.Add('DCOL:' + IntToStr(mausx));
+        commandF.memo2.Lines.Add('DCOL:' + IntToStr(mouseX));
         //mrefresh;
-        mrectrefresh(mausx, 0, MatrixX - 1, MatrixY - 1);
+        mrectrefresh(mouseX, 0, MatrixX - 1, MatrixY - 1);
       end;
       if insertROW or deleteROW or insertCOL or deleteCOL then
-        MainForm.PaintBox1MouseMove(MainForm, [], mausx * extentx, mausy * extenty);
+        MainForm.PaintBox1MouseMove(MainForm, [], mouseX * extentx, mouseY * extenty);
       if MoveMode then
-        circuitscan(mausx, mausy, Sender);
+        circuitscan(mouseX, mouseY, Sender);
       if rectmode then
       begin
-        if ersterRPunkt then
+        if rectFirstPoint then
         begin
-          rectx := mausx;
-          recty := mausy;
-          ersterRPunkt := False;
+          rectx := mouseX;
+          recty := mouseY;
+          rectFirstPoint := False;
         end
         else
         begin
-          commandF.memo2.Lines.Add('rect:0,' + IntToStr(rectx) + ',' + IntToStr(recty) + ',' + IntToStr(mausx) + ',' + IntToStr(mausy));
-          lrectangle(rectx, recty, mausx, mausy, True);
-          ersterRPunkt := True;
+          commandF.memo2.Lines.Add('rect:0,' + IntToStr(rectx) + ',' + IntToStr(recty) + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY));
+          lrectangle(rectx, recty, mouseX, mouseY, True);
+          rectFirstPoint := True;
         end;
       end;
       if Selectmode then
       begin
-        if ersterRPunkt then
+        if rectFirstPoint then
         begin
-          rectx := mausx;
-          recty := mausy;
-          ersterRPunkt := False;
+          rectx := mouseX;
+          recty := mouseY;
+          rectFirstPoint := False;
         end
         else
         begin
           //rectmode:=false;
           if not selectbox.rect_coord then
           begin
-            if (rectx < mausx) then
+            if (rectx < mouseX) then
             begin
               selectbox.Left := rectx;
-              selectbox.Right := mausx;
+              selectbox.Right := mouseX;
             end
             else
             begin
-              selectbox.Left := mausx;
+              selectbox.Left := mouseX;
               selectbox.Right := rectx;
             end;
-            if (recty < mausy) then
+            if (recty < mouseY) then
             begin
               selectbox.Top := recty;
-              selectbox.Bottom := mausy;
+              selectbox.Bottom := mouseY;
             end
             else
             begin
-              selectbox.Top := mausy;
+              selectbox.Top := mouseY;
               selectbox.Bottom := recty;
             end;
             selectbox.rect_coord := True;
-            selectbox.mode := selectform.showmodal;
+            selectbox.mode := SelectForm.showmodal;
             if Selectbox.mode = 4 then
             begin
               mrefresh;
@@ -1893,8 +1893,8 @@ begin
           end
           else
           begin
-            Selectbox.TargetX := mausx;
-            Selectbox.TargetY := mausy;
+            Selectbox.TargetX := mouseX;
+            Selectbox.TargetY := mouseY;
             Selectbox.Target_coord := True;
           end;
           proceedselection;
@@ -1903,47 +1903,47 @@ begin
 
       if (Iline or Dline or NLine) then
       begin
-        if ersterLPunkt then
+        if firstPoint1 then
         begin
-          linex1 := mausx;
-          liney1 := mausy;
-          ersterLPunkt := False;
+          linex1 := mouseX;
+          liney1 := mouseY;
+          firstPoint1 := False;
         end
         else
         begin
-          ersterLPunkt := True;
-          zweiterLpunkt := False;
+          firstPoint1 := True;
+          secondPoint1 := False;
           if Iline then
           begin
-            //ILinepaint(linex1,liney1,mausx,mausy,True);
+            //ILinepaint(linex1,liney1,mouseX,mouseY,True);
             //weg wegen ilinepaint2
-            ILinepaint2(linex1, liney1, mausx, mausy, True);
-            commandF.memo2.Lines.Add('MagL:1,' + IntToStr(linex1) + ',' + IntToStr(liney1) + ',' + IntToStr(mausx) + ',' + IntToStr(mausy));
+            ILinepaint2(linex1, liney1, mouseX, mouseY, True);
+            commandF.memo2.Lines.Add('MagL:1,' + IntToStr(linex1) + ',' + IntToStr(liney1) + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY));
           end;
           if Dline then
           begin
-            DLinePaint(linex1, liney1, mausx, mausy, True);
-            commandF.memo2.Lines.Add('DirL:0,' + IntToStr(linex1) + ',' + IntToStr(liney1) + ',' + IntToStr(mausx) + ',' + IntToStr(mausy));
+            DLinePaint(linex1, liney1, mouseX, mouseY, True);
+            commandF.memo2.Lines.Add('DirL:0,' + IntToStr(linex1) + ',' + IntToStr(liney1) + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY));
           end;
           if NLine then
           begin
-            SimpleLinePaint(linex1, liney1, mausx, mausy, NLinechar, True);
-            commandF.memo2.Lines.Add('line:' + IntToStr(NLinechar) + ',' + IntToStr(linex1) + ',' + IntToStr(liney1) + ',' + IntToStr(mausx) + ',' + IntToStr(mausy));
+            SimpleLinePaint(linex1, liney1, mouseX, mouseY, normalLineChar, True);
+            commandF.memo2.Lines.Add('line:' + IntToStr(normalLineChar) + ',' + IntToStr(linex1) + ',' + IntToStr(liney1) + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY));
           end;
         end;
       end;
       if pastemode and not selectmode then
       begin
-        for zeile := 0 to ClipBForm.ClipBMemo.Lines.Count do
+        for lineIndex := 0 to ClipboardForm.ClipboardMemo.Lines.Count do
         begin
-          temptext := ClipBForm.ClipBMemo.Lines[zeile];
-          if length(temptext) > 0 then
+          tempText := ClipboardForm.ClipboardMemo.Lines[lineIndex];
+          if length(tempText) > 0 then
           begin
-            for mx := mausx to mausx + length(temptext) - 1 do
-              if (mx < MatrixX) and (mausy + zeile < MatrixY) then
-                if not ((selectbox.transparent) and (temptext[mx - mausx + 1] = chr(32))) then
-                  matrix[mx, mausy + zeile] := Ord(temptext[mx - mausx + 1]);
-            commandF.memo2.Lines.Add('text:' + temptext + ',' + IntToStr(mausx) + ',' + IntToStr(mausy + zeile));
+            for mx := mouseX to mouseX + length(tempText) - 1 do
+              if (mx < MatrixX) and (mouseY + lineIndex < MatrixY) then
+                if not ((selectbox.transparent) and (tempText[mx - mouseX + 1] = chr(32))) then
+                  matrix[mx, mouseY + lineIndex] := Ord(tempText[mx - mouseX + 1]);
+            commandF.memo2.Lines.Add('text:' + tempText + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY + lineIndex));
           end;
         end;
       end;
@@ -1951,40 +1951,40 @@ begin
   end;
 end;
 
-function getPickPoints(const puffer: String; var index: Byte; var X, Y, XM, YM: Shortint): Boolean;
+function getPickPoints(const buffer: String; var index: Byte; var X, Y, XM, YM: Shortint): Boolean;
   //für den IMPORT von LTSpice
 begin
   index := 0;
-  while ((puffer[index] <> '>') and (index < 30)) do
+  while ((buffer[index] <> '>') and (index < 30)) do
     Inc(index);
-  if length(puffer) = (index + 9) then
+  if length(buffer) = (index + 9) then
   begin
-    X := StrToInt(copy(puffer, index + 1, 2));
-    Y := StrToInt(copy(puffer, index + 3, 2));
-    XM := StrToInt(copy(puffer, index + 6, 2));
-    YM := StrToInt(copy(puffer, index + 8, 2));
+    X := StrToInt(copy(buffer, index + 1, 2));
+    Y := StrToInt(copy(buffer, index + 3, 2));
+    XM := StrToInt(copy(buffer, index + 6, 2));
+    YM := StrToInt(copy(buffer, index + 8, 2));
     Result := True;
   end
   else
     Result := False;
 end;
 
-function CheckEraser(const puffer: String): Boolean;
+function CheckEraser(const buffer: String): Boolean;
 begin
-  Result := ((pos('Eraser', puffer) > 0) or (pos('Viskelوder', puffer) > 0) or (pos('Radierer', puffer) > 0));
+  Result := ((pos('Eraser', buffer) > 0) or (pos('Viskelوder', buffer) > 0) or (pos('Radierer', buffer) > 0));
 end;
 
 procedure LoadIData;
 var
   datafile: TextFile;
   filename: shortstring;
-  puffer: String;
+  buffer: String;
   index, ml_index: Byte;
 begin
   filename := ExtractFilePath(ParamStr(0)) + 'autoline.ini';
   if not FileExists(filename) then
   begin
-    ShowMessage('Fehlende Datei im Verzeichnis : ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Data for autoline not found...');
+    ShowMessage('Missing file in directory: ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Data for autoline not found...');
   end;
   if FileExists(filename) then
   begin
@@ -1994,13 +1994,13 @@ begin
     index := 0;
     IDataItemIndex := 0;
     repeat
-      readln(datafile, puffer);
-      if length(puffer) = 11 then
+      readln(datafile, buffer);
+      if length(buffer) = 11 then
       begin
         for ml_index := 0 to 8 do
-          IData[index].field[ml_index] := Ord(puffer[ml_index + 1]);
-        IData[index].s_dir := StrToInt(puffer[10]);
-        IData[index].s_char := Ord(puffer[11]);
+          IData[index].field[ml_index] := Ord(buffer[ml_index + 1]);
+        IData[index].s_dir := StrToInt(buffer[10]);
+        IData[index].s_char := Ord(buffer[11]);
         Inc(index);
       end;
     until EOF(datafile) or (index = IDataMAXItems);    //maximal Eintrنge
@@ -2013,10 +2013,10 @@ procedure TmainForm.comploadClick(Sender: TObject);
 var
   BIB: TextFile;
   filename: shortstring;
-  puffer: String;
-  x, y: Integer; // Zنhler für Raster
+  buffer: String;
+  x, y: Integer; // counter for grid
   listindex: Integer;
-  compindex, ori, laenge: Byte; //orientation
+  compindex, ori, len: Byte; //orientation
   CompNameEndIndex, temp: Byte;
   firstPickPoint: Boolean;
 begin
@@ -2027,12 +2027,12 @@ begin
     Dispose(PickPoints);
   end;
   Listbox1.Clear;
-  filename := ExtractFilePath(ParamStr(0)) + 'component' + IntToStr(sprache) + '.ini';
+  filename := ExtractFilePath(ParamStr(0)) + 'component' + IntToStr(language) + '.ini';
   if not FileExists(filename) then
   begin
-    ShowMessage('Fehlende Datei im Verzeichnis : ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Symboldatei nicht gefunden...' + chr(13) + 'Symbolfile component' + IntToStr(sprache) + '.ini not found...' + chr(13) + 'Deutsch als Standard Sprache für Symboldatei geladen...' + chr(13) + 'Language German loaded as default');
-    sprache := 1; //deutsch als standard sprache einsetzen;
-    filename := ExtractFilePath(ParamStr(0)) + 'component' + IntToStr(sprache) + '.ini';
+    ShowMessage('Missing file in directory: ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Symbol file not found...' + chr(13) + 'Symbolfile component' + IntToStr(language) + '.ini not found...' + chr(13) + 'Language English loaded as default');
+    language := 2; // use English as standard language
+    filename := ExtractFilePath(ParamStr(0)) + 'component' + IntToStr(language) + '.ini';
   end;
   if FileExists(filename) then
   begin
@@ -2040,7 +2040,7 @@ begin
     reset(bib);
     compindex := 0;
     repeat
-      readln(bib, puffer);
+      readln(bib, buffer);
       new(PickPoints);
       for temp := 0 to 3 do
       begin
@@ -2049,55 +2049,55 @@ begin
         PickPoints^[temp].XM := 0;
         PickPoints^[temp].YM := 0;
       end;
-      firstPickPoint := getPickPoints(puffer, CompNameEndIndex, PickPoints^[0].X, PickPoints^[0].Y, PickPoints^[0].XM, PickPoints^[0].YM);
+      firstPickPoint := getPickPoints(buffer, CompNameEndIndex, PickPoints^[0].X, PickPoints^[0].Y, PickPoints^[0].XM, PickPoints^[0].YM);
       //if not FirstPickPoint Then dispose(PickPoints);
-      listbox1.Items.Add(copy(puffer, 2, CompNameEndIndex - 2));  //klammern <...> wegschneiden
-      //showmessage(copy(puffer,charindex+1,2)+'    lنnge'+inttostr(length(puffer))+'    charindex'+inttostr(charindex));
+      listbox1.Items.Add(copy(buffer, 2, CompNameEndIndex - 2));  //klammern <...> wegschneiden
+      //showmessage(copy(buffer,charindex+1,2)+'    lنnge'+inttostr(length(buffer))+'    charindex'+inttostr(charindex));
 
-      if CheckEraser(puffer) then
+      if CheckEraser(buffer) then
         eraser := compindex + 1;
 
-      if copy(puffer, 1, 1) = '<' then
+      if copy(buffer, 1, 1) = '<' then
       begin
         Inc(compindex);
         y := 0;
         ori := 1;
         repeat
-          readln(bib, puffer);
-          if copy(puffer, 0, 3) = '<R>' then
+          readln(bib, buffer);
+          if copy(buffer, 0, 3) = '<R>' then
           begin
             Inc(ori);
-            //if not getPickPoints(puffer,CompNameEndIndex,PickPoints^[ori-1].X,PickPoints^[ori-1].Y)
+            //if not getPickPoints(buffer,CompNameEndIndex,PickPoints^[ori-1].X,PickPoints^[ori-1].Y)
             // then showmessage('can''t find PickPoint for orientation '+inttostr(ori));
             if firstpickpoint then
-              if not getPickPoints(puffer, CompNameEndIndex, PickPoints^[ori - 1].X, PickPoints^[ori - 1].Y, PickPoints^[ori - 1].XM, PickPoints^[ori - 1].YM) then
+              if not getPickPoints(buffer, CompNameEndIndex, PickPoints^[ori - 1].X, PickPoints^[ori - 1].Y, PickPoints^[ori - 1].XM, PickPoints^[ori - 1].YM) then
                 ShowMessage('can''t find PickPoint for orientation ' + IntToStr(ori));
-            //getPickPoints(puffer,CompNameEndIndex,PickPoints^[ori-1].X,PickPoints^[ori-1].Y)
+            //getPickPoints(buffer,CompNameEndIndex,PickPoints^[ori-1].X,PickPoints^[ori-1].Y)
             y := 0;
           end
           else
-          if not (copy(puffer, 0, 3) = '</>') then
+          if not (copy(buffer, 0, 3) = '</>') then
           begin
-            laenge := length(puffer);
-            if laenge > 0 then
-              for x := 0 to laenge - 1 do
+            len := length(buffer);
+            if len > 0 then
+              for x := 0 to len - 1 do
               begin
                 if x >= 8 then
                   break;
-                Comp[compindex, ori, x, y] := Ord(puffer[x + 1]);
+                Comp[compindex, ori, x, y] := Ord(buffer[x + 1]);
               end;
             Inc(y);
           end;
-        until ((copy(puffer, 0, 3) = '</>') or EOF(bib));
+        until ((copy(buffer, 0, 3) = '</>') or EOF(bib));
         PickPointList.Add(PickPoints);
 
       end;
     until EOF(bib);
     closefile(bib);
   end
-  else //auch keine deutsch component1.ini gefunden
+  else // also no English component1.ini found
   begin
-    ShowMessage('Fehlende Datei im Verzeichnis : ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Symboldatei component1.ini nicht gefunden...' + chr(13) + 'File component1.ini not found...' + chr(13) + 'Programm wird geschlossen. Program terminates.');
+    ShowMessage('Missing file in directory: ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Symbol file component1.ini not found...' + chr(13) + 'File component1.ini not found...' + chr(13) + 'Program will close. Program terminates.');
     halt;
   end;
   listbox1.ItemIndex := 0; // zeiger auf resistor setzten
@@ -2124,138 +2124,138 @@ procedure TmainForm.PaintBox1MouseMove(Sender: TObject; Shift: TShiftState; X, Y
 var
   refreshbox: TRect;
 begin
-  mausX := X div extentx;
-  mausY := Y div extentY;
-  if ((mausx >= 0) and (mausy >= 0) and (mausx < MatrixX) and (mausy < MatrixY)) then
+  mouseX := X div extentx;
+  mouseY := Y div extentY;
+  if ((mouseX >= 0) and (mouseY >= 0) and (mouseX < MatrixX) and (mouseY < MatrixY)) then
   begin
-    sbar.Panels[0].Text := 'x:' + IntToStr(mausx);
-    sbar.Panels[1].Text := 'y:' + IntToStr(mausy);
+    sbar.Panels[0].Text := 'x:' + IntToStr(mouseX);
+    sbar.Panels[1].Text := 'y:' + IntToStr(mouseY);
 
-    if mausx < mausxsave then
+    if mouseX < mouseXSave then
     begin
-      refreshbox.Left := mausx;
-      refreshbox.Right := mausxsave + compx;
+      refreshbox.Left := mouseX;
+      refreshbox.Right := mouseXSave + compx;
     end
     else
     begin
-      refreshbox.Left := mausxsave;
-      refreshbox.Right := mausx + compx;
+      refreshbox.Left := mouseXSave;
+      refreshbox.Right := mouseX + compx;
     end;
-    if mausy < mausysave then
+    if mouseY < mouseYSave then
     begin
-      refreshbox.top := mausy;
-      refreshbox.bottom := mausysave + compy;
+      refreshbox.top := mouseY;
+      refreshbox.bottom := mouseYSave + compy;
     end
     else
     begin
-      refreshbox.top := mausysave;
-      refreshbox.bottom := mausy + compy;
+      refreshbox.top := mouseYSave;
+      refreshbox.bottom := mouseY + compy;
     end;
-    // If (mausx>mausxsave+1) or (mausx<mausxsave-1) or (mausy>mausysave+1) or (mausy<mausysave-1)
+    // If (mouseX>mouseXSave+1) or (mouseX<mouseXSave-1) or (mouseY>mouseYSave+1) or (mouseY<mouseYSave-1)
     //   then gridraster;
-    if (mausx <> mausxsave) or (mausy <> mausysave) or (Sender = MainForm) then
+    if (mouseX <> mouseXSave) or (mouseY <> mouseYSave) or (Sender = MainForm) then
     begin
       if compmode then
       begin
-        mRectRefresh(mausxsave, mausysave, mausxsave + compx - 1, mausysave + compy - 1);
-        comppaint(mausx, mausy, False);
+        mRectRefresh(mouseXSave, mouseYSave, mouseXSave + compx - 1, mouseYSave + compy - 1);
+        comppaint(mouseX, mouseY, False);
         gridrasterrect(refreshbox.left, refreshbox.top, refreshbox.right, refreshbox.bottom);
       end;
       if charmode then
       begin
-        mRectRefresh(mausxsave, mausysave, mausxsave + 1, mausysave + 1);
-        paintbox1.Canvas.TextOut(mausx * extentx, mausy * extenty, chr(tempchar));
+        mRectRefresh(mouseXSave, mouseYSave, mouseXSave + 1, mouseYSave + 1);
+        paintbox1.Canvas.TextOut(mouseX * extentx, mouseY * extenty, chr(tempchar));
       end;
       if textmode then
       begin
-        mRectrefresh(mausxsave, mausysave, mausxsave + length(temptext), mausysave);
-        DrawText(temptext, mausx, mausy);
+        mRectrefresh(mouseXSave, mouseYSave, mouseXSave + length(tempText), mouseYSave);
+        DrawText(tempText, mouseX, mouseY);
       end;
       if insertROW or deleteROW then
       begin
-        gridrasterrect(0, mausysave, matrixX - 1, mausysave);
+        gridrasterrect(0, mouseYSave, matrixX - 1, mouseYSave);
         if insertrow then
           paintbox1.Canvas.pen.Color := clgreen
         else
           paintbox1.Canvas.pen.Color := clred;
-        paintbox1.Canvas.MoveTo(1, mausy * extenty);
-        paintbox1.Canvas.LineTo(matrixx * extentx, mausy * extenty);
-        paintbox1.Canvas.MoveTo(1, (mausy + 1) * extenty);
-        paintbox1.Canvas.LineTo(matrixx * extentx, (mausy + 1) * extenty);
+        paintbox1.Canvas.MoveTo(1, mouseY * extenty);
+        paintbox1.Canvas.LineTo(matrixx * extentx, mouseY * extenty);
+        paintbox1.Canvas.MoveTo(1, (mouseY + 1) * extenty);
+        paintbox1.Canvas.LineTo(matrixx * extentx, (mouseY + 1) * extenty);
         paintbox1.Canvas.pen.Color := clblack;
       end;
       if insertCOL or deleteCOL then
       begin
-        gridrasterrect(mausXsave, 0, MausxSave, MatrixY - 1);
+        gridrasterrect(mouseXSave, 0, mouseXSave, MatrixY - 1);
         if insertCOL then
           paintbox1.Canvas.pen.Color := clgreen
         else
           paintbox1.Canvas.pen.Color := clred;
-        paintbox1.Canvas.MoveTo(mausx * extentx, 1);
-        paintbox1.Canvas.LineTo(mausX * extentX, matrixY * extentY);
-        paintbox1.Canvas.MoveTo((mausX + 1) * extentX, 1);
-        paintbox1.Canvas.LineTo((mausX + 1) * extentX, matrixY * extentY);
+        paintbox1.Canvas.MoveTo(mouseX * extentx, 1);
+        paintbox1.Canvas.LineTo(mouseX * extentX, matrixY * extentY);
+        paintbox1.Canvas.MoveTo((mouseX + 1) * extentX, 1);
+        paintbox1.Canvas.LineTo((mouseX + 1) * extentX, matrixY * extentY);
         paintbox1.Canvas.pen.Color := clblack;
       end;
-      if rectmode and (not ersterRpunkt) then
+      if rectmode and (not rectFirstPoint) then
       begin
         // rect überschreiben, jede Seite einzeln
         mboxrefresh;
-        lrectangle(rectx, recty, mausx, mausy, False);
+        lrectangle(rectx, recty, mouseX, mouseY, False);
         //gridraster;
       end;
-      if (selectmode and not ersterRpunkt and not selectbox.rect_coord) then
+      if (selectmode and not rectFirstPoint and not selectbox.rect_coord) then
       begin
         // rect überschreiben, jede Seite einzeln
         mboxrefresh;
         MainForm.paintbox1.Canvas.font.Color := clgreen;
-        lrectangle(rectx, recty, mausx, mausy, False);
+        lrectangle(rectx, recty, mouseX, mouseY, False);
         MainForm.paintbox1.Canvas.font.Color := clblack;
         //gridraster;
       end;
-      if NLine and not ersterlpunkt then
+      if NLine and not firstPoint1 then
       begin
-        mrectrefresh(0, mausysave, matrixX, mausysave);
-        mrectrefresh(mausxsave, 0, mausxsave, matrixY);
+        mrectrefresh(0, mouseYSave, matrixX, mouseYSave);
+        mrectrefresh(mouseXSave, 0, mouseXSave, matrixY);
         mrectrefresh(0, liney1, matrixX, liney1);
         mrectrefresh(linex1, 0, linex1, matrixY);
 
-        SimpleLinePaint(linex1, liney1, mausx, mausy, NLinechar, False);
+        SimpleLinePaint(linex1, liney1, mouseX, mouseY, normalLineChar, False);
       end;
-      if Iline and not ersterlpunkt then
+      if Iline and not firstPoint1 then
       begin
-        mrectrefresh(0, mausysave, matrixX, mausysave);
-        mrectrefresh(mausxsave, 0, mausxsave, matrixY);
+        mrectrefresh(0, mouseYSave, matrixX, mouseYSave);
+        mrectrefresh(mouseXSave, 0, mouseXSave, matrixY);
         mrectrefresh(0, liney1, matrixX, liney1);
         mrectrefresh(linex1, 0, linex1, matrixY);
 
-        //ilinepaint(linex1,liney1,mausx,mausy,false);
+        //ilinepaint(linex1,liney1,mouseX,mouseY,false);
         //weg wegen iline2
-        ILinePaint2(linex1, liney1, mausx, mausy, False);
+        ILinePaint2(linex1, liney1, mouseX, mouseY, False);
         //gridraster;
       end;
-      if Dline and not ersterLpunkt then
+      if Dline and not firstPoint1 then
       begin
-        mrectrefresh(linex1, liney1, mausxsave, mausysave);
-        DLinePaint(linex1, liney1, mausx, mausy, False);
+        mrectrefresh(linex1, liney1, mouseXSave, mouseYSave);
+        DLinePaint(linex1, liney1, mouseX, mouseY, False);
       end;
       if pastemode then
       begin
         mrefresh;
-        DrawfromClipBMemo(mausx, mausy);
+        DrawfromClipBMemo(mouseX, mouseY);
       end;
       if selectmode and selectbox.rect_coord then
       begin
-        mrectrefresh(mausxsave, mausysave, mausxsave + selectbox.right - selectbox.left, mausysave + selectbox.bottom - selectbox.top);
-        DrawfromClipBMemo(mausx, mausy);
+        mrectrefresh(mouseXSave, mouseYSave, mouseXSave + selectbox.right - selectbox.left, mouseYSave + selectbox.bottom - selectbox.top);
+        DrawfromClipBMemo(mouseX, mouseY);
       end;
     end;
-    mausxsave := mausx;
-    mausysave := mausy;
+    mouseXSave := mouseX;
+    mouseYSave := mouseY;
   end;
 end;
 
-function spiegeln(const z: Byte): Byte;
+function mirrorChar(const z: Byte): Byte;
 var
   temp: Char;
 begin
@@ -2292,7 +2292,7 @@ begin
       if Text_Editor.X < Matrixx - 1 then
         Inc(Text_Editor.x);
     end;
-    MainForm.PaintBox1MouseMove(MainForm, [], mausx * extentx, mausy * extenty);
+    MainForm.PaintBox1MouseMove(MainForm, [], mouseX * extentx, mouseY * extenty);
   end;
 end;
 
@@ -2307,7 +2307,7 @@ begin
   for x := 0 to compx - 1 do
     for y := 0 to compy - 1 do
       tempcomp[x, y] := Comp[showcomp, showori, x, y];
-  gespiegelt := False;
+  mirrored := False;
   sbar.Panels[3].Text := '';
 end;
 
@@ -2323,7 +2323,7 @@ procedure TmainForm.FormShow(Sender: TObject);
 var
   SavedFontName: String;
 begin
-  ClipBForm.loadDialog.InitialDir := ExtractFilePath(ParamStr(0)) + 'Big_Sym\';
+  ClipboardForm.loadDialog.InitialDir := ExtractFilePath(ParamStr(0)) + 'Big_Sym\';
   openAAC.InitialDir := ExtractFilePath(ParamStr(0));
 
   // Load saved font preference from user data folder
@@ -2344,62 +2344,62 @@ begin
   ListBox1click(Sender);
   mrefresh;
   if not ((ParamStr(1)) = ('/nolicense')) then
-    SPlashF.Showmodal;
+    SplashForm.Showmodal;
 end;
 
 procedure TmainForm.CopytoClipClick(Sender: TObject);
 var
-  x, y, temp, linecountcut, leercount: Byte;
-  stringpuffer: String;
-  lineempty: Boolean;
+  x, y, temp, lineCountCut, emptyCount: Byte;
+  stringBuffer: String;
+  lineEmpty: Boolean;
 begin
-  ClipBForm.ClipBMemo.Clear;
-  linecountcut := 0;
+  ClipboardForm.ClipboardMemo.Clear;
+  lineCountCut := 0;
   for y := 0 to MatrixY - 1 do
   begin
-    stringpuffer := '';
-    lineempty := True;
-    leercount := 0;
+    stringBuffer := '';
+    lineEmpty := True;
+    emptyCount := 0;
     for x := 0 to MatrixX - 1 do
     begin
       temp := matrix[x, y];
       if temp = 0 then
         temp := 32;
       if temp = 32 then
-        Inc(leercount)
+        Inc(emptyCount)
       else
       begin
-        lineempty := False;
-        leercount := 0;
+        lineEmpty := False;
+        emptyCount := 0;
       end;
       //paintbox1.Canvas.TextOut(x*extentx,y+extenty,chr(temp));   weiك nicht mehr weshalb...
-      stringpuffer := stringpuffer + chr(temp);
+      stringBuffer := stringBuffer + chr(temp);
     end;
-    stringpuffer := copy(stringpuffer, 1, matrixX - leercount);
-    if lineempty then
-      Inc(linecountcut)
+    stringBuffer := copy(stringBuffer, 1, matrixX - emptyCount);
+    if lineEmpty then
+      Inc(lineCountCut)
     else
-      linecountcut := 0;
-    ClipBForm.ClipBMemo.Lines.Add(stringpuffer);
+      lineCountCut := 0;
+    ClipboardForm.ClipboardMemo.Lines.Add(stringBuffer);
   end;
   // überflüssige Zeilen am Ende abschneiden
-  for x := ClipBForm.ClipBMemo.Lines.Count downto ClipBForm.ClipBMemo.Lines.Count - linecountcut do
-    ClipBForm.ClipBMemo.Lines.Delete(x);
-  ClipBForm.ClipBMemo.Lines.Add('(created by AACircuit ' + version + ' www.tech-chat.de)');
-  ClipBForm.ClipBMemo.SelectAll;
-  ClipBForm.ClipBMemo.CopyToClipboard;
-  ClipBForm.ClipBMemo.SelLength := 0;
+  for x := ClipboardForm.ClipboardMemo.Lines.Count downto ClipboardForm.ClipboardMemo.Lines.Count - lineCountCut do
+    ClipboardForm.ClipboardMemo.Lines.Delete(x);
+  ClipboardForm.ClipboardMemo.Lines.Add('(created by AACircuit ' + version + ' www.tech-chat.de)');
+  ClipboardForm.ClipboardMemo.SelectAll;
+  ClipboardForm.ClipboardMemo.CopyToClipboard;
+  ClipboardForm.ClipboardMemo.SelLength := 0;
 end;
 
 procedure TmainForm.FormCreate(Sender: TObject);
 var
   BIB: TextFile;
   filename: shortstring;
-  puffer: String;
-  hauptm: Shortint;
-  unterm: Shortint;
-  sprachstring: shortstring;
-  sprachcount: Byte;
+  buffer: String;
+  mainMenuIdx: Shortint;
+  subMenuItem: Shortint;
+  langString: shortstring;
+  langCount: Byte;
   NewItem: TMenuItem;
 
 begin
@@ -2409,7 +2409,7 @@ begin
   Screen.Cursors[AdvCursor2] := LoadCursor(HInstance, 'ADVCROSS2');
   Screen.Cursors[AdvCursor3] := LoadCursor(HInstance, 'ADVCROSS3');
   mainForm.Caption := 'AACircuit ' + version + '                                                                                             by Andreas Weber';
-  PickPointList := TList.Create; //für Import ASC
+  PickPointList := TList.Create; // for ASC import
   firstimport := True;
   edited := False;
   showori := 1;
@@ -2422,87 +2422,87 @@ begin
   filename := ExtractFilePath(ParamStr(0)) + 'menu.ini';
   if not FileExists(filename) then
   begin
-    ShowMessage('Fehlende Datei im Verzeichnis : ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Menüdatei menu.ini nicht gefunden...' + chr(13) + 'File menu.ini not found...' + chr(13) + 'Programm wird geschlossen. Program terminates.');
+    ShowMessage('Missing file in directory: ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Menu file menu.ini not found...' + chr(13) + 'File menu.ini not found...' + chr(13) + 'Program will close. Program terminates.');
     halt;
   end
   else
   begin
     Assignfile(bib, filename);
     reset(bib);
-    readln(bib, puffer);
-    sprache := StrToInt(copy(puffer, 10, 1));
-    sprachcount := 0;
+    readln(bib, buffer);
+    language := StrToInt(copy(buffer, 10, 1));
+    langCount := 0;
     repeat
-      if copy(puffer, 3, 1) = '=' then
+      if copy(buffer, 3, 1) = '=' then
       begin
-        sprachstring := (copy(puffer, 4, length(puffer) - 4));
-        //showmessage(sprachstring);
-        //     mainmenu1.items[3].Items[sprachcount].caption:=sprachstring;
-        Inc(sprachcount);
+        langString := (copy(buffer, 4, length(buffer) - 4));
+        //showmessage(langString);
+        //     mainmenu1.items[3].Items[langCount].caption:=langString;
+        Inc(langCount);
         NewItem := TMenuItem.Create(Self);
-        NewItem.Caption := sprachstring;
-        NewItem.OnClick := spracheclick;
+        NewItem.Caption := langString;
+        NewItem.OnClick := languageclick;
         NeWItem.GroupIndex := 1;
         NewItem.RadioItem := True;
-        NewItem.Name := 'Sprachmenu' + IntToStr(sprachcount);
+        NewItem.Name := 'LanguageMenu' + IntToStr(langCount);
         mainmenu1.items[4].Add(NewItem);
       end;
-      readln(bib, puffer);
+      readln(bib, buffer);
     until EOF(bib);
-    mainmenu1.items[4].items[sprache - 1].Checked := True; // aktivierte sprache markieren
+    mainmenu1.items[4].items[language - 1].Checked := True; // aktivierte language markieren
     reset(bib);
     repeat
-      readln(bib, puffer);
-    until (copy(puffer, 1, 3) = '<' + IntToStr(sprache) + '=') or EOF(bib);
-    for hauptm := 0 to 3 do
+      readln(bib, buffer);
+    until (copy(buffer, 1, 3) = '<' + IntToStr(language) + '=') or EOF(bib);
+    for mainMenuIdx := 0 to 3 do
     begin
-      readln(bib, puffer);
-      mainmenu1.Items[hauptm].Caption := puffer;
-      for unterm := 0 to mainmenu1.Items[hauptm].Count - 1 do
+      readln(bib, buffer);
+      mainmenu1.Items[mainMenuIdx].Caption := buffer;
+      for subMenuItem := 0 to mainmenu1.Items[mainMenuIdx].Count - 1 do
       begin
-        readln(bib, puffer);
-        mainmenu1.items[hauptm].Items[unterm].Caption := puffer;
+        readln(bib, buffer);
+        mainmenu1.items[mainMenuIdx].Items[subMenuItem].Caption := buffer;
       end;
     end;
-    readln(bib, puffer);
-    mainmenu1.items[4].Caption := puffer; //Hauptmenü SPRACHE
-    readln(bib, puffer);
-    if puffer = '<SpeedButton.hints>' then
+    readln(bib, buffer);
+    mainmenu1.items[4].Caption := buffer; // main menu LANGUAGE
+    readln(bib, buffer);
+    if buffer = '<SpeedButton.hints>' then
     begin
-      readln(bib, puffer);
-      SpeedButton9.Hint := puffer;
-      readln(bib, puffer);
-      SpeedButton10.Hint := puffer;
-      readln(bib, puffer);
-      lb1.Hint := puffer;
-      readln(bib, puffer);
-      lb2.Hint := puffer;
-      readln(bib, puffer);
-      lb3.Hint := puffer;
-      readln(bib, puffer);
-      lb4.Hint := puffer;
-      readln(bib, puffer);
-      SpeedButton7.Hint := puffer;
-      readln(bib, puffer);
-      SpeedButton8.Hint := puffer;
-      readln(bib, puffer);
-      InsertRowB.Hint := puffer;
-      readln(bib, puffer);
-      DeleteRowB.Hint := puffer;
-      readln(bib, puffer);
-      InsertColB.Hint := puffer;
-      readln(bib, puffer);
-      DeleteColB.Hint := puffer;
-      readln(bib, puffer);
-      MoveB.Hint := puffer;
-      readln(bib, puffer);
-      BClip.Hint := Puffer;
-      readln(bib, puffer);
-      pasteclipB.Hint := puffer;
-      readln(bib, puffer);
-      editmodeB.Hint := puffer;
-      readln(bib, puffer);
-      LoadPasteb.Hint := puffer;
+      readln(bib, buffer);
+      SpeedButton9.Hint := buffer;
+      readln(bib, buffer);
+      SpeedButton10.Hint := buffer;
+      readln(bib, buffer);
+      lb1.Hint := buffer;
+      readln(bib, buffer);
+      lb2.Hint := buffer;
+      readln(bib, buffer);
+      lb3.Hint := buffer;
+      readln(bib, buffer);
+      lb4.Hint := buffer;
+      readln(bib, buffer);
+      SpeedButton7.Hint := buffer;
+      readln(bib, buffer);
+      SpeedButton8.Hint := buffer;
+      readln(bib, buffer);
+      InsertRowB.Hint := buffer;
+      readln(bib, buffer);
+      DeleteRowB.Hint := buffer;
+      readln(bib, buffer);
+      InsertColB.Hint := buffer;
+      readln(bib, buffer);
+      DeleteColB.Hint := buffer;
+      readln(bib, buffer);
+      MoveB.Hint := buffer;
+      readln(bib, buffer);
+      BClip.Hint := buffer;
+      readln(bib, buffer);
+      pasteclipB.Hint := buffer;
+      readln(bib, buffer);
+      editmodeB.Hint := buffer;
+      readln(bib, buffer);
+      LoadPasteb.Hint := buffer;
     end;
     closefile(bib);
   end;
@@ -2514,7 +2514,7 @@ end;
 
 procedure TmainForm.bcompClick(Sender: TObject);
 begin
-  SEditForm.Show;
+  SymbolEditorForm.Show;
 end;
 
 procedure TmainForm.FormPaint(Sender: TObject);
@@ -2532,51 +2532,51 @@ begin
   tempchar := Ord((Sender as TButton).Caption[1]);
 end;
 
-procedure TmainForm.Beenden1Click(Sender: TObject);
+procedure TmainForm.Exit1Click(Sender: TObject);
 begin
   Close;
 end;
 
-procedure TmainForm.Speichernunter1Click(Sender: TObject);
+procedure TmainForm.SaveAs1Click(Sender: TObject);
 var
   saveFile: TextFile;
-  x, y: Byte;      //spalten und zeilen
-  zeile: String;
-  temp, leercount: Byte;
+  x, y: Byte;      // columns and rows
+  lineIndex: String;
+  temp, emptyCount: Byte;
 begin
   if (savedialog1.Execute) and (not (fileExists(savedialog1.FileName)) or
-    (Application.MessageBox(PChar('Vorhandene Datei überschreiben?' + chr(13) + 'Overwrite existing file?'), 'File already exists!', 4 + 16 + mb_DefButton2) = idYes)) then
+    (Application.MessageBox(PChar('File already exists?' + chr(13) + 'Overwrite existing file?'), 'File already exists!', 4 + 16 + mb_DefButton2) = idYes)) then
   begin
     Assignfile(saveFile, savedialog1.FileName);
     rewrite(saveFile);
     for y := 0 to matrixY - 1 do
     begin
-      zeile := '';
-      leercount := 0;
+      lineIndex := '';
+      emptyCount := 0;
       for x := 0 to matrixX - 1 do
       begin
         temp := matrix[x, y];
         if temp = 0 then
           temp := 32;
         if temp = 32 then
-          Inc(leercount)
+          Inc(emptyCount)
         else
-          leercount := 0;
-        zeile := zeile + chr(temp);
+          emptyCount := 0;
+        lineIndex := lineIndex + chr(temp);
       end;
-      zeile := copy(zeile, 1, matrixX - leercount);
-      Writeln(saveFile, zeile);
+      lineIndex := copy(lineIndex, 1, matrixX - emptyCount);
+      Writeln(saveFile, lineIndex);
     end;
-    zeile := '(created by AACircuit ' + version + ' www.tech-chat.de)';
-    Writeln(saveFile, zeile);
+    lineIndex := '(created by AACircuit ' + version + ' www.tech-chat.de)';
+    Writeln(saveFile, lineIndex);
     closefile(SaveFile);
     edited := False;
   end;
 end;
 
-procedure TmainForm.Neu1Click(Sender: TObject);
+procedure TmainForm.New1Click(Sender: TObject);
 begin
-  if (Application.MessageBox(PChar('Wirklich ALLES lِschen?' + chr(13) + 'Delete ALL?'), 'Vorsicht!', 4 + 16 + mb_DefButton2) = idYes) then
+  if (Application.MessageBox(PChar('Wirklich ALLES lِschen?' + chr(13) + 'Delete ALL?'), 'Caution!', 4 + 16 + mb_DefButton2) = idYes) then
   begin
     fillchar(matrix, sizeof(matrix), #0);
     commandF.memo2.Clear;
@@ -2584,10 +2584,10 @@ begin
   end;
 end;
 
-procedure TmainForm.ffnen1Click(Sender: TObject);
+procedure TmainForm.Open1Click(Sender: TObject);
 begin
-  ClipBForm.ShowModal;
-  if clipbform.ModalResult = mrYes then
+  ClipboardForm.ShowModal;
+  if ClipboardForm.ModalResult = mrYes then
   begin
     fillchar(matrix, sizeof(matrix), #0);
     commandF.memo2.Clear;
@@ -2604,7 +2604,7 @@ procedure TmainForm.srClick(Sender: TObject);
 var
   x, y: Byte;
 begin
-  gespiegelt := False;
+  mirrored := False;
   sbar.Panels[3].Text := '';
 
   Inc(showori);
@@ -2613,35 +2613,29 @@ begin
   for x := 0 to compx - 1 do
     for y := 0 to compy - 1 do
       tempcomp[x, y] := Comp[showcomp, showori, x, y];
-  if sprache = 1 then
-    SBar.Panels[2].Text := 'Ausrichtung:' + IntToStr((showori - 1) * 90)
-  else
-    SBar.Panels[2].Text := 'Orientation:' + IntToStr((showori - 1) * 90);
+  SBar.Panels[2].Text := 'Orientation:' + IntToStr((showori - 1) * 90);
 end;
 
 procedure TmainForm.ssClick(Sender: TObject);
 var
-  x, y, mitte: Byte;
+  x, y, middle: Byte;
   temp: Byte;
 begin
-  mitte := trunc(compx / 2);
+  middle := trunc(compx / 2);
   for y := 0 to compy - 1 do
   begin
-    for x := 0 to mitte - 1 do
+    for x := 0 to middle - 1 do
     begin
-      temp := spiegeln(tempcomp[x, y]);
-      tempcomp[x, y] := spiegeln(tempcomp[compx - 1 - x, y]);
+      temp := mirrorChar(tempcomp[x, y]);
+      tempcomp[x, y] := mirrorChar(tempcomp[compx - 1 - x, y]);
       tempcomp[compx - 1 - x, y] := temp;
     end;
-    tempcomp[mitte, y] := spiegeln(tempcomp[mitte, y]);
+    tempcomp[middle, y] := mirrorChar(tempcomp[middle, y]);
   end;
-  gespiegelt := not gespiegelt;
-  if gespiegelt then
+  mirrored := not mirrored;
+  if mirrored then
   begin
-    if sprache = 1 then
-      sbar.Panels[3].Text := 'Symbol vertikal gespiegelt'
-    else
-      sbar.Panels[3].Text := 'Mirrored';
+    sbar.Panels[3].Text := 'Mirrored';
   end
   else
     sbar.Panels[3].Text := '';
@@ -2652,16 +2646,16 @@ procedure TmainForm.lb1Click(Sender: TObject);
 begin
   ResetAllModes;
   if Sender = lb1 then
-    NLinechar := 0;
+    normalLineChar := 0;
   if Sender = lb2 then
-    NLinechar := 111;
+    normalLineChar := 111;
   if Sender = lb3 then
-    NLinechar := 43;
+    normalLineChar := 43;
   if Sender = lb4 then
-    NLinechar := 39;
+    normalLineChar := 39;
   NLine := True;
-  ersterLpunkt := True;
-  ersterRpunkt := True;
+  firstPoint1 := True;
+  rectFirstPoint := True;
 end;
 
 procedure TmainForm.InsertRowBClick(Sender: TObject);
@@ -2691,16 +2685,16 @@ end;
 procedure TmainForm.UnDo1Click(Sender: TObject);
 begin
   commandF.memo2.Lines.Delete(commandF.memo2.Lines.Count - 1);
-  neuzeichnen1Click(Sender);
+  Redraw1Click(Sender);
 end;
 
-procedure TmainForm.neuzeichnen1Click(Sender: TObject);
+procedure TmainForm.Redraw1Click(Sender: TObject);
 var
   Line: Word;
   mx, my, mx2, my2, x, y, scan, memocomp, memoori, stemp: Byte;
   memoline, mindex, mText: shortString;
-  gespiegeltchar: Char;
-  smitte: Byte;
+  mirroredChar: Char;
+  smiddle: Byte;
 begin
   //testweise weggemacht wegen load ASCII
   fillchar(matrix, sizeof(matrix), #0);
@@ -2712,29 +2706,29 @@ begin
 
       if mindex = 'comp' then
       begin
-        getcompdata(memoline, memocomp, memoori, mx, my, gespiegeltchar);
+        getcompdata(memoline, memocomp, memoori, mx, my, mirroredChar);
         if (mx < MatrixX) and (my < MatrixY) then
         begin
-          if gespiegeltchar = 's' then //symbol wurde gespiegelt
+          if mirroredChar = 's' then //symbol wurde mirrored
           begin
-            smitte := trunc(compx / 2);
+            smiddle := trunc(compx / 2);
             for y := 0 to compy - 1 do
             begin
-              for x := 0 to smitte - 1 do
+              for x := 0 to smiddle - 1 do
               begin
-                stemp := spiegeln(Comp[memocomp, memoori, compx - 1 - x, y]);
+                stemp := mirrorChar(Comp[memocomp, memoori, compx - 1 - x, y]);
                 if stemp > 0 then
                   matrix[mx + x, my + y] := stemp;
-                stemp := spiegeln(Comp[memocomp, memoori, x, y]);
+                stemp := mirrorChar(Comp[memocomp, memoori, x, y]);
                 if stemp > 0 then
                   matrix[mx + compx - 1 - x, my + y] := stemp;
               end;
-              stemp := spiegeln(Comp[memocomp, memoori, smitte, y]);
+              stemp := mirrorChar(Comp[memocomp, memoori, smiddle, y]);
               if stemp > 0 then
-                matrix[mx + smitte, my + y] := stemp;
+                matrix[mx + smiddle, my + y] := stemp;
             end;
           end;
-          if gespiegeltchar = 'n' then
+          if mirroredChar = 'n' then
           begin
             for x := 0 to compx - 1 do
               for y := 0 to compy - 1 do
@@ -2762,12 +2756,12 @@ begin
         scan := 6;
         while (memoline[scan] <> ',') and (scan <= length(memoline)) do
           Inc(scan);
-        mausy := StrToInt(copy(memoline, 6, scan - 6));
+        mouseY := StrToInt(copy(memoline, 6, scan - 6));
         for mx := 0 to matrixx - 1 do
         begin
-          for my := matrixY - 1 downto mausy + 1 do
+          for my := matrixY - 1 downto mouseY + 1 do
             matrix[mx, my] := matrix[mx, my - 1];
-          matrix[mx, mausy] := 0;
+          matrix[mx, mouseY] := 0;
         end;
       end;
       if mindex = 'DROW' then
@@ -2775,10 +2769,10 @@ begin
         scan := 6;
         while (memoline[scan] <> ',') and (scan <= length(memoline)) do
           Inc(scan);
-        mausy := StrToInt(copy(memoline, 6, scan - 6));
+        mouseY := StrToInt(copy(memoline, 6, scan - 6));
         for mx := 0 to matrixx - 1 do
         begin
-          for my := mausy to matrixY - 2 do
+          for my := mouseY to matrixY - 2 do
             matrix[mx, my] := matrix[mx, my + 1];
           matrix[mx, matrixY - 1] := 0;
         end;
@@ -2788,12 +2782,12 @@ begin
         scan := 6;
         while (memoline[scan] <> ',') and (scan <= length(memoline)) do
           Inc(scan);
-        mausx := StrToInt(copy(memoline, 6, scan - 6));
+        mouseX := StrToInt(copy(memoline, 6, scan - 6));
         for my := 0 to matrixY - 1 do
         begin
-          for mx := matrixX - 1 downto mausX + 1 do
+          for mx := matrixX - 1 downto mouseX + 1 do
             matrix[mx, my] := matrix[mx - 1, my];
-          matrix[mausx, my] := 0;
+          matrix[mouseX, my] := 0;
         end;
       end;
       if mindex = 'DCOL' then
@@ -2801,10 +2795,10 @@ begin
         scan := 6;
         while (memoline[scan] <> ',') and (scan <= length(memoline)) do
           Inc(scan);
-        mausx := StrToInt(copy(memoline, 6, scan - 6));
+        mouseX := StrToInt(copy(memoline, 6, scan - 6));
         for my := 0 to matrixY - 1 do
         begin
-          for mx := mausX to matrixX - 2 do
+          for mx := mouseX to matrixX - 2 do
             matrix[mx, my] := matrix[mx + 1, my];
           matrix[matrixX - 1, my] := 0;
         end;
@@ -2838,13 +2832,13 @@ begin
   mrefresh;
 end;
 
-procedure TmainForm.Circuitspeichernunter1Click(Sender: TObject);
+procedure TmainForm.SaveCircuitAs1Click(Sender: TObject);
 var
   saveFile: TextFile;
-  sline: Byte;      //Memo Zeile
+  sline: Byte;      //Memo lineIndex
 begin
   if (SaveAAC.Execute) and (not (fileExists(SaveAAC.FileName)) or
-    (Application.MessageBox(PChar('Vorhandene Datei überschreiben?' + chr(13) + 'Overwrite existing file?'), 'File already exists!', 4 + 16 + mb_DefButton2) = idYes)) then
+    (Application.MessageBox(PChar('File already exists?' + chr(13) + 'Overwrite existing file?'), 'File already exists!', 4 + 16 + mb_DefButton2) = idYes)) then
   begin
     OpenAAC.InitialDir := ExtractFilePath(SaveAAC.FileName);
     Assignfile(saveFile, SaveAAC.FileName);
@@ -2856,7 +2850,7 @@ begin
   end;
 end;
 
-procedure TmainForm.Circuitffnen1Click(Sender: TObject);
+procedure TmainForm.OpenCircuit1Click(Sender: TObject);
 begin
   if OpenAAC.Execute then
   begin
@@ -2864,14 +2858,14 @@ begin
     commandF.memo2.Lines.LoadFromFile(OpenAAC.FileName);
     SaveAAC.FileName := OpenAAC.FileName;
   end;
-  neuzeichnen1Click(Sender);
+  Redraw1Click(Sender);
   PaintBox1MouseMove(Sender, [], 10, 10);
 end;
 
 procedure TmainForm.moveBClick(Sender: TObject);
 begin
   if compmode then
-    mrectrefresh(mausxsave, mausysave, mausxsave + compx, mausysave + compy);
+    mrectrefresh(mouseXSave, mouseYSave, mouseXSave + compx, mouseYSave + compy);
   ResetAllModes;
   movemode := True;
 end;
@@ -2879,16 +2873,16 @@ end;
 procedure TmainForm.SpeedButton7Click(Sender: TObject);
 begin
   ResetAllModes;
-  ersterLpunkt := True;
+  firstPoint1 := True;
   rectmode := True;
-  ersterRPunkt := True;
+  rectFirstPoint := True;
 end;
 
 procedure TmainForm.SpeedButton8Click(Sender: TObject);
 begin
   ResetAllModes;
-  ersterLpunkt := True;
-  ersterRpunkt := True;
+  firstPoint1 := True;
+  rectFirstPoint := True;
   ILine := True;
 end;
 
@@ -2916,48 +2910,48 @@ begin
   for x := 0 to compx - 1 do
     for y := 0 to compy - 1 do
       tempcomp[x, y] := Comp[eraser, showori, x, y];
-  gespiegelt := False;
+  mirrored := False;
   sbar.Panels[3].Text := '';
 end;
 
-procedure TmainForm.spracheclick(Sender: TObject);
+procedure TmainForm.languageclick(Sender: TObject);
 var
-  sprachindex: Byte;
-  quelle: Textfile;
-  ziel: Textfile;
-  puffer: String;
+  langIndex: Byte;
+  sourceFile: Textfile;
+  targetFile: Textfile;
+  buffer: String;
   filename: shortstring;
-  zeile: Byte;
+  lineIndex: Byte;
 begin
-  sprachindex := StrToInt(copy((Sender as Tmenuitem).Name, 11, 1));
-  mainForm.mainmenu1.items[4].items[sprachindex - 1].Checked := True;
+  langIndex := StrToInt(copy((Sender as Tmenuitem).Name, 11, 1));
+  mainForm.mainmenu1.items[4].items[langIndex - 1].Checked := True;
   filename := ExtractFilePath(ParamStr(0)) + 'menu.ini';
   if not FileExists(filename) then
   begin
-    ShowMessage('Fehlende Datei im Verzeichnis : ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Menüdatei menu.ini nicht gefunden...' + chr(13) + 'File menu.ini not found...' + chr(13) + 'Programm wird geschlossen. Program terminates.');
+    ShowMessage('Missing file in directory: ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Menu file menu.ini not found...' + chr(13) + 'File menu.ini not found...' + chr(13) + 'Program will close. Program terminates.');
     halt;
   end
   else
   begin
-    zeile := 0;
+    lineIndex := 0;
     DeleteFile(copy(filename, 1, length(filename) - 4) + '.bak');
     RenameFile(filename, copy(filename, 1, length(filename) - 4) + '.bak');
-    //rename(quelle,copy(filename,1,length(filename)-4)+'.bak');
-    Assignfile(quelle, copy(filename, 1, length(filename) - 4) + '.bak');
-    reset(quelle);
-    Assignfile(ziel, filename);
-    rewrite(ziel);
+    //rename(sourceFile,copy(filename,1,length(filename)-4)+'.bak');
+    Assignfile(sourceFile, copy(filename, 1, length(filename) - 4) + '.bak');
+    reset(sourceFile);
+    Assignfile(targetFile, filename);
+    rewrite(targetFile);
     repeat
-      Inc(zeile);
-      readln(quelle, puffer);
-      if zeile = 1 then
-        puffer := 'language=' + IntToStr(sprachindex);
-      writeln(ziel, puffer);
-    until EOF(quelle);
-    closefile(quelle);
-    closefile(ziel);
+      Inc(lineIndex);
+      readln(sourceFile, buffer);
+      if lineIndex = 1 then
+        buffer := 'language=' + IntToStr(langIndex);
+      writeln(targetFile, buffer);
+    until EOF(sourceFile);
+    closefile(sourceFile);
+    closefile(targetFile);
   end;
-  ShowMessage('Programm neu starten um ؤnderungen zu aktivieren!' + chr(13) + 'Please restart program to apply changes');
+  ShowMessage('Please restart program to apply changes!' + chr(13) + 'Please restart program to apply changes');
 end;
 
 procedure TmainForm.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -3002,13 +2996,13 @@ end;
 procedure TmainForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
 begin
   if edited then
-    canclose := (Application.MessageBox(PChar('Wirklich beenden?' + chr(13) + 'Close program?'), 'AAcircuit ' + version, 4 + 32 + mb_DefButton2) = idYes);
+    canclose := (Application.MessageBox(PChar('Really quit?' + chr(13) + 'Close program?'), 'AAcircuit ' + version, 4 + 32 + mb_DefButton2) = idYes);
 end;
 
-procedure TmainForm.Drucken1Click(Sender: TObject);
+procedure TmainForm.Print1Click(Sender: TObject);
 var
-  x, y, leercount, temp: Byte;
-  zeile: shortstring;
+  x, y, emptyCount, temp: Byte;
+  lineIndex: shortstring;
   //hdpi,vdpi:Integer;
 const
   oRand = 100;
@@ -3022,25 +3016,25 @@ begin
     //Printer.Canvas.font.Name:='Courier New';
     //Printer.Canvas.Font.Size:=10;
     Printer.Canvas.Font := FontDialog1.Font;
-    zeile := FormatDateTime('dddd, mmmm d, yyyy, hh:mm AM/PM ', now) + SaveAAC.FileName;
-    Printer.Canvas.TextOut(lRand, 50, zeile);
+    lineIndex := FormatDateTime('dddd, mmmm d, yyyy, hh:mm AM/PM ', now) + SaveAAC.FileName;
+    Printer.Canvas.TextOut(lRand, 50, lineIndex);
     for y := 0 to matrixY - 1 do
     begin
-      zeile := '';
-      leercount := 0;
+      lineIndex := '';
+      emptyCount := 0;
       for x := 0 to matrixX - 1 do
       begin
         temp := matrix[x, y];
         if temp = 0 then
           temp := 32;
         if temp = 32 then
-          Inc(leercount)
+          Inc(emptyCount)
         else
-          leercount := 0;
-        zeile := zeile + chr(temp);
+          emptyCount := 0;
+        lineIndex := lineIndex + chr(temp);
       end;
-      zeile := copy(zeile, 1, matrixX - leercount);
-      Printer.Canvas.TextOut(lRand, y * (Abs(Printer.Canvas.font.Height) + 10) + oRand, zeile);
+      lineIndex := copy(lineIndex, 1, matrixX - emptyCount);
+      Printer.Canvas.TextOut(lRand, y * (Abs(Printer.Canvas.font.Height) + 10) + oRand, lineIndex);
     end;
     Printer.EndDoc;
   end;
@@ -3080,8 +3074,8 @@ procedure TmainForm.pasteclipBClick(Sender: TObject);
 begin
   ResetALLModes;
   pastemode := True;
-  ClipBForm.ClipBMemo.Clear;
-  ClipBForm.ClipBMemo.PasteFromClipboard;
+  ClipboardForm.ClipboardMemo.Clear;
+  ClipboardForm.ClipboardMemo.PasteFromClipboard;
 end;
 
 procedure TmainForm.CommandsExpertsonly1Click(Sender: TObject);
@@ -3091,15 +3085,15 @@ end;
 
 procedure TmainForm.loadpasteBClick(Sender: TObject);
 begin
-  clipbform.showmodal;
-  if clipbform.ModalResult = mrYes then
+  ClipboardForm.showmodal;
+  if ClipboardForm.ModalResult = mrYes then
   begin
     ResetALLModes;
     pastemode := True;
   end;
 end;
 
-procedure TmainForm.Druckereinstellungen1Click(Sender: TObject);
+procedure TmainForm.PrinterSetup1Click(Sender: TObject);
 begin
   FontDialog1.Font := PaintBox1.Canvas.Font;
   if FontDialog1.Execute then
@@ -3116,7 +3110,7 @@ end;
 
 procedure TmainForm.SelectFontClick(Sender: TObject);
 begin
-  Druckereinstellungen1Click(Sender);
+  PrinterSetup1Click(Sender);
 end;
 
 procedure TmainForm.selectBClick(Sender: TObject);
@@ -3124,16 +3118,16 @@ begin
   //ToDo selectbox.transparecy richtig verarbeiten
   //Buttons wurden entfernt
   ResetAllModes;
-  ClipBForm.ClipBMemo.Clear;
+  ClipboardForm.ClipboardMemo.Clear;
   Selectmode := True;
-  ersterLpunkt := True;
-  ersterRPunkt := True;
+  firstPoint1 := True;
+  rectFirstPoint := True;
 end;
 
 function LoadASC(const filename: String): Boolean;
 var
   ascfile: Textfile;
-  puffer: String;
+  buffer: String;
   compname, flagtext: shortstring;
   ori: Byte;
   x, y, x2, y2, xmin, xmax, ymin, ymax, temp: Integer;
@@ -3158,13 +3152,13 @@ begin
     Assignfile(ascfile, filename);
     reset(ascfile);
     repeat
-      readln(ascfile, puffer);
-      getASCsymbol(puffer, compname, x, y, ori, mirrored);
+      readln(ascfile, buffer);
+      getASCsymbol(buffer, compname, x, y, ori, mirrored);
       x2 := x;
       y2 := y;
-      getASCWire(puffer, x, y, x2, y2);
-      getASCFlag(puffer, flagtext, x, y);
-      if firstcomp and ((Copy(puffer, 0, 6) = 'SYMBOL') or (Copy(puffer, 0, 4) = 'WIRE')) then
+      getASCWire(buffer, x, y, x2, y2);
+      getASCFlag(buffer, flagtext, x, y);
+      if firstcomp and ((Copy(buffer, 0, 6) = 'SYMBOL') or (Copy(buffer, 0, 4) = 'WIRE')) then
       begin
         xmin := x;
         xmax := x;
@@ -3194,8 +3188,8 @@ begin
     //erst die wires zeichnen
     reset(ascfile);
     repeat
-      readln(ascfile, puffer);
-      if (getASCWire(puffer, x, y, x2, y2)) then
+      readln(ascfile, buffer);
+      if (getASCWire(buffer, x, y, x2, y2)) then
       begin
         x := (x - xmin);
         y := (y - ymin);
@@ -3211,8 +3205,8 @@ begin
     until EOF(ascfile);
     reset(ascfile);
     repeat
-      readln(ascfile, puffer);
-      if getASCsymbol(puffer, compname, x, y, ori, mirrored) then
+      readln(ascfile, buffer);
+      if getASCsymbol(buffer, compname, x, y, ori, mirrored) then
       begin
         //showmessage('imported '+inttostr(x)+'   '+inttostr(y)+' ori:'+inttostr(ori));
         temp := FindCompByName(compname);
@@ -3241,24 +3235,24 @@ begin
               IntToStr(x) + ',' + IntToStr(y) + ',' + mirror_char + ',' + MainForm.Listbox1.Items[temp - 1]);
         end;
       end;
-      if getASCFlag(puffer, flagtext, x, y) then
+      if getASCFlag(buffer, flagtext, x, y) then
       begin
         x := x - xmin;
         y := y - ymin;
         if ((x >= 0) and (y >= 0)) then
           commandF.memo2.Lines.Add('text:' + flagtext + ',' + IntToStr(x) + ',' + IntToStr(y));
       end;
-      if getASCText(puffer, flagtext, x, y) then
+      if getASCText(buffer, flagtext, x, y) then
       begin
         x := x - xmin;
         y := y - ymin;
         if ((x >= 0) and (y >= 0)) then
           commandF.memo2.Lines.Add('text:' + flagtext + ',' + IntToStr(x) + ',' + IntToStr(y));
       end;
-      if getASCInstName(puffer, flagtext) then
+      if getASCInstName(buffer, flagtext) then
         if (symbol_Name_Value.x >= 0) and (symbol_Name_Value.y >= 0) then
           commandF.memo2.Lines.Add('text:' + flagtext + ',' + IntToStr(symbol_Name_Value.x) + ',' + IntToStr(symbol_Name_Value.y));
-      if getASCValue(puffer, flagtext) then
+      if getASCValue(buffer, flagtext) then
         if (symbol_Name_Value.x >= 0) and (symbol_Name_Value.y >= 0) then
           commandF.memo2.Lines.Add('text:' + flagtext + ',' + IntToStr(symbol_Name_Value.x) + ',' + IntToStr(symbol_Name_Value.y + 1));
     until EOF(ascfile);
@@ -3266,7 +3260,7 @@ begin
   end;
 end;
 
-procedure TmainForm.IMPORTascLTSpice1Click(Sender: TObject);
+procedure TmainForm.ImportASCtoLTSpice1Click(Sender: TObject);
 begin
   if firstimport then
   begin
@@ -3274,7 +3268,7 @@ begin
     firstimport := False;
   end;
   if (openasc.Execute) and (LoadASC(openasc.filename)) then
-    MainForm.neuzeichnen1Click(Sender);
+    MainForm.Redraw1Click(Sender);
 end;
 
 procedure TmainForm.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -3297,8 +3291,8 @@ end;
 procedure TmainForm.SpeedButton1Click(Sender: TObject);
 begin
   ResetAllModes;
-  ersterLpunkt := True;
-  ersterRpunkt := True;
+  firstPoint1 := True;
+  rectFirstPoint := True;
   DLine := True;
 end;
 
@@ -3322,9 +3316,9 @@ begin
   PaintBox1.Cursor := AdvCursor3;
 end;
 
-procedure TmainForm.AutoLineconfigurieren1Click(Sender: TObject);
+procedure TmainForm.AutoLineConfig1Click(Sender: TObject);
 begin
-  maglineF.showmodal;
+  MagLineForm.showmodal;
 end;
 
 procedure TmainForm.Help1Click(Sender: TObject);
@@ -3334,7 +3328,7 @@ end;
 
 procedure TmainForm.licenceandcredits1Click(Sender: TObject);
 begin
-  splashF.showmodal;
+  SplashForm.showmodal;
 end;
 
 procedure TmainForm.visitHomepage1Click(Sender: TObject);

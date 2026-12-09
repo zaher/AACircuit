@@ -1,4 +1,4 @@
-object splashF: TsplashF
+object SplashForm: TSplashForm
   Left = 276
   Height = 487
   Top = 152

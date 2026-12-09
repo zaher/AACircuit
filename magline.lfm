@@ -1,4 +1,4 @@
-object maglineF: TmaglineF
+object MagLineForm: TMagLineForm
   Left = 325
   Top = 196
   BorderStyle = bsToolWindow

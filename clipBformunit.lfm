@@ -1,4 +1,4 @@
-object clipbForm: TclipbForm
+object ClipboardForm: TClipboardForm
   Left = 261
   Height = 343
   Top = 160
@@ -13,7 +13,7 @@ object clipbForm: TclipbForm
   Position = poScreenCenter
   LCLVersion = '4.99.0.0'
   OnShow = FormShow
-  object clipBmemo: TMemo
+  object ClipboardMemo: TMemo
     Left = 8
     Height = 301
     Top = 4

@@ -10,20 +10,20 @@ uses
   StdCtrls, Buttons;
 
 type
-  Tselectform = class(TForm)
+  TSelectForm = class(TForm)
     Button1: TButton;
     Button2: TButton;
     Button3: TButton;
     Label6: TLabel;
     BitBtn1: TBitBtn;
   private
-    { Private-Deklarationen }
+    { Private declarations }
   public
-    { Public-Deklarationen }
+    { Public declarations }
   end;
 
 var
-  selectform: Tselectform;
+  SelectForm: TSelectForm;
 
 implementation
 

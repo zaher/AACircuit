@@ -10,29 +10,29 @@ uses
   StdCtrls;
 
 type
-  Tsresult = class(TForm)
+  TScanResultForm = class(TForm)
     LB: TListBox;
     procedure LBClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private
-    { Private-Deklarationen }
+    { Private declarations }
   public
-    { Public-Deklarationen }
+    { Public declarations }
   end;
 
 var
-  sresult: Tsresult;
+  ScanResultForm: TScanResultForm;
 
 implementation
 
 {$R *.lfm}
 
-procedure Tsresult.LBClick(Sender: TObject);
+procedure TScanResultForm.LBClick(Sender: TObject);
 begin
   modalresult := mrOk;
 end;
 
-procedure Tsresult.FormShow(Sender: TObject);
+procedure TScanResultForm.FormShow(Sender: TObject);
 begin
   lb.ItemIndex := -1;
 end;

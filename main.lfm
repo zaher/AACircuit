@@ -143,7 +143,7 @@ object mainForm: TmainForm
     object lb1: TSpeedButton
       Left = 2
       Height = 25
-      Hint = 'einfache Linie'
+      Hint = 'Simple Line'
       Top = 110
       Width = 24
       Glyph.Data = {
@@ -218,7 +218,7 @@ object mainForm: TmainForm
     object InsertRowB: TSpeedButton
       Left = 2
       Height = 25
-      Hint = 'Zeile horizontal einfügen'
+      Hint = 'Insert line'
       Top = 361
       Width = 24
       Glyph.Data = {
@@ -243,7 +243,7 @@ object mainForm: TmainForm
     object InsertColB: TSpeedButton
       Left = 2
       Height = 25
-      Hint = 'Spalte vertikal einfügen'
+      Hint = 'Insert column'
       Top = 385
       Width = 24
       Glyph.Data = {
@@ -268,7 +268,7 @@ object mainForm: TmainForm
     object moveB: TSpeedButton
       Left = 2
       Height = 60
-      Hint = 'Symbol verschieben/lِschen'
+      Hint = 'Move/delete symbol Shortcut:[Del]'
       Top = 244
       Width = 24
       Glyph.Data = {
@@ -360,7 +360,7 @@ object mainForm: TmainForm
     object SpeedButton9: TSpeedButton
       Left = 2
       Height = 25
-      Hint = 'Symbol drehen'
+      Hint = 'Rotate clockwise'
       Top = 8
       Width = 24
       Glyph.Data = {
@@ -385,7 +385,7 @@ object mainForm: TmainForm
     object SpeedButton10: TSpeedButton
       Left = 2
       Height = 25
-      Hint = 'Symbol spiegeln'
+      Hint = 'Mirror'
       Top = 32
       Width = 24
       Glyph.Data = {
@@ -410,7 +410,7 @@ object mainForm: TmainForm
     object DeleteRowB: TSpeedButton
       Left = 2
       Height = 25
-      Hint = 'Zeile horizontal lِschen'
+      Hint = 'Delete line'
       Top = 415
       Width = 24
       Glyph.Data = {
@@ -435,7 +435,7 @@ object mainForm: TmainForm
     object DeleteColB: TSpeedButton
       Left = 2
       Height = 25
-      Hint = 'Spalte vertikal lِschen'
+      Hint = 'Delete column'
       Top = 439
       Width = 24
       Glyph.Data = {
@@ -956,100 +956,100 @@ object mainForm: TmainForm
     left = 728
     top = 328
     object DF1: TMenuItem
-      Caption = '&Datei'
-      object Neu1: TMenuItem
+      Caption = '&File'
+      object New1: TMenuItem
         Caption = '&Neu...'
-        OnClick = Neu1Click
+        OnClick = New1Click
       end
       object N1: TMenuItem
         Caption = '-'
       end
-      object Circuitffnen1: TMenuItem
+      object OpenCircuit1: TMenuItem
         Caption = 'Circuit ِffnen...'
-        OnClick = Circuitffnen1Click
+        OnClick = OpenCircuit1Click
       end
-      object Circuitspeichernunter1: TMenuItem
+      object SaveCircuitAs1: TMenuItem
         Caption = 'Circuit speichern unter...'
-        OnClick = Circuitspeichernunter1Click
+        OnClick = SaveCircuitAs1Click
       end
       object N8: TMenuItem
         Caption = '-'
       end
-      object ffnen1: TMenuItem
+      object Open1: TMenuItem
         Caption = 'ASCII ِ&ffnen'
-        OnClick = ffnen1Click
+        OnClick = Open1Click
       end
-      object Speichernunter1: TMenuItem
+      object SaveAs1: TMenuItem
         Caption = 'ASCII speichern &unter...'
-        OnClick = Speichernunter1Click
+        OnClick = SaveAs1Click
       end
       object N7: TMenuItem
         Caption = '-'
       end
-      object IMPORTascLTSpice1: TMenuItem
+      object ImportASCtoLTSpice1: TMenuItem
         Caption = 'Import *.asc  (LTSpice)'
-        OnClick = IMPORTascLTSpice1Click
+        OnClick = ImportASCtoLTSpice1Click
       end
       object N10: TMenuItem
         Caption = '-'
       end
-      object Drucken1: TMenuItem
-        Caption = 'Drucken...'
-        OnClick = Drucken1Click
+      object Print1: TMenuItem
+        Caption = 'Print'
+        OnClick = Print1Click
       end
-      object Druckereinstellungen1: TMenuItem
+      object PrinterSetup1: TMenuItem
         Caption = 'Druckereinstellungen...'
-        OnClick = Druckereinstellungen1Click
+        OnClick = PrinterSetup1Click
       end
       object N2: TMenuItem
         Caption = '-'
       end
-      object Beenden1: TMenuItem
-        Caption = '&Beenden'
-        OnClick = Beenden1Click
+      object Exit1: TMenuItem
+        Caption = 'E&xit'
+        OnClick = Exit1Click
       end
     end
-    object Zwischenablage1: TMenuItem
-      Caption = '&Zwischenablage'
-      object ganzeZeichnungindieZwischenablagekopieren1: TMenuItem
-        Caption = 'COPY: ganze Zeichnung in die Zwischenablage kopieren...'
+    object Clipboard1: TMenuItem
+      Caption = '&Clipboard'
+      object CopyWholeDrawingToClipboard1: TMenuItem
+        Caption = 'Copy ASCII design to Clipboard'
         ShortCut = 16451
         OnClick = CopytoClipClick
       end
       object N3: TMenuItem
         Caption = '-'
       end
-      object ASCIIauseinerDateiladenundPASTE1: TMenuItem
-        Caption = 'LOAD+PASTE: ASCII aus einer Datei laden und einfügen...'
+      object ASCIILoadFileAndPaste1: TMenuItem
+        Caption = 'Load ASCII from file and paste'
         OnClick = loadpasteBClick
       end
-      object ZwischenablageaufdieZeichenflchekopieren1: TMenuItem
+      object CopyClipboardToDrawing1: TMenuItem
         Caption = 'PASTE: Zwischenablage auf die Zeichenflنche kopieren...'
         ShortCut = 16470
         OnClick = pasteclipBClick
       end
     end
-    object Bearbeiten1: TMenuItem
-      Caption = '&Bearbeiten'
+    object Edit1: TMenuItem
+      Caption = '&Edit'
       object UnDo1: TMenuItem
-        Caption = 'Letzter Schritt rückgنngig machen... (Undo)'
+        Caption = '&Undo'
         ShortCut = 16474
         OnClick = UnDo1Click
       end
       object N5: TMenuItem
         Caption = '-'
       end
-      object Symbolbibliothekneuladen1: TMenuItem
-        Caption = 'Symbolbibliothek neu laden...'
+      object ReloadSymbolLibrary1: TMenuItem
+        Caption = 'Reload symbol library'
         OnClick = comploadClick
       end
-      object Symbolbiliothekbearbeiten1: TMenuItem
-        Caption = 'Symbolbibliothek bearbeiten...'
+      object EditSymbolLibrary1: TMenuItem
+        Caption = 'Edit symbol &library'
         OnClick = bcompClick
       end
-      object AutoLineconfigurieren1: TMenuItem
+      object AutoLineConfig1: TMenuItem
         Caption = 'MagLine konfigurieren...'
-        OnClick = AutoLineconfigurieren1Click
+        OnClick = AutoLineConfig1Click
       end
       object N9: TMenuItem
         Caption = '-'
@@ -1083,11 +1083,11 @@ object mainForm: TmainForm
         Caption = '-'
         GroupIndex = 5
       end
-      object neuzeichnen1: TMenuItem
-        Caption = 'neu zeichnen...'
+      object Redraw1: TMenuItem
+        Caption = 'Re&draw'
         GroupIndex = 5
         ShortCut = 116
-        OnClick = neuzeichnen1Click
+        OnClick = Redraw1Click
       end
       object N4: TMenuItem
         Caption = '-'
@@ -1108,17 +1108,17 @@ object mainForm: TmainForm
     end
     object Symbol1: TMenuItem
       Caption = 'Symbol'
-      object N90rechtsdrehen1: TMenuItem
+      object Rotate90Right1: TMenuItem
         Caption = '90° rechts drehen "r"'
         OnClick = srClick
       end
-      object Symbolvertikalspiegelns1: TMenuItem
-        Caption = 'vertikal spiegeln "s"'
+      object FlipSymbolVertical1: TMenuItem
+        Caption = '&Mirror'
         OnClick = ssClick
       end
     end
-    object Sprache1: TMenuItem
-      Caption = 'Sprache'
+    object Language1: TMenuItem
+      Caption = 'Language'
     end
     object Info1: TMenuItem
       Caption = '&Info'

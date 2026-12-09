@@ -1,10 +1,10 @@
-object Seditform: TSeditform
+object SymbolEditorForm: TSymbolEditorForm
   Left = 386
   Top = 132
   Width = 488
   Height = 441
   ActiveControl = ListBox1
-  Caption = 'Symbole bearbeiten'
+  Caption = 'Edit symbols'
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
@@ -55,7 +55,7 @@ object Seditform: TSeditform
     Top = 310
     Width = 193
     Height = 35
-    Caption = 'neues Symbol'
+    Caption = 'new symbol'
     TabOrder = 3
     TabStop = False
     OnClick = NewSymbolBClick
@@ -76,15 +76,15 @@ object Seditform: TSeditform
     Margin = 3
     NumGlyphs = 2
   end
-  object Symbolsave: TBitBtn
+  object SaveSymbols: TBitBtn
     Left = 280
     Top = 352
     Width = 193
     Height = 25
-    Caption = 'Symbole speichern'
+    Caption = 'save symbols'
     TabOrder = 4
     TabStop = False
-    OnClick = SymbolsaveClick
+    OnClick = SaveSymbolsClick
     Glyph.Data = {
       76010000424D7601000000000000760000002800000020000000100000000100
       0400000000000001000000000000000000001000000010000000000000000000

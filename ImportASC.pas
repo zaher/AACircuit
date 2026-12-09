@@ -50,7 +50,7 @@ begin
       Result := True;
     except
       on EConvertError do
-        ShowMessage(line + ' ist kein gültiges *.asc Kommando...');
+        ShowMessage(line + ' is not a valid *.asc command...');
     end;
   end;
 end;
@@ -77,7 +77,7 @@ begin
       Result := True;
     except
       on EConvertError do
-        ShowMessage(line + ' ist kein gültiges *.asc Kommando...');
+        ShowMessage(line + ' is not a valid *.asc command...');
     end;
   end;
 end;
@@ -110,7 +110,7 @@ begin
       Result := True;
     except
       on EConvertError do
-        ShowMessage(line + ' ist kein gültiges *.asc Kommando...');
+        ShowMessage(line + ' is not a valid *.asc command...');
     end;
   end;
 end;
@@ -136,7 +136,7 @@ Begin
      while (line[scan]<>' ') do inc(scan);
      y:=round(strtoint(copy(line,lastscan,scan-lastscan))/4);
      Result:=True;
-  except on EConvertError do showmessage(line+' ist kein gültiges *.asc Kommando...');
+  except on EConvertError do showmessage(line+' is not a valid *.asc command...');
   End;
   End;
 End;   }
@@ -168,7 +168,7 @@ begin
       Result := True;
     except
       on EConvertError do
-        ShowMessage(line + ' ist kein gültiges *.asc wire Kommando...');
+        ShowMessage(line + ' is not a valid *.asc wire command...');
     end;
   end;
 end;

@@ -10,7 +10,7 @@ uses
   ExtCtrls, StdCtrls, ComCtrls, Buttons;
 
 type
-  TmaglineF = class(TForm)
+  TMagLineForm = class(TForm)
     Button1: TButton;
     Button3: TButton;
     GroupBox1: TGroupBox;
@@ -42,7 +42,7 @@ type
   end;
 
 var
-  maglineF: TmaglineF;
+  MagLineForm: TMagLineForm;
   cursorx, cursory: Byte;
   MLBoxFocus: Boolean;
 
@@ -55,25 +55,25 @@ uses main;
 procedure ClearCursor;
 begin
   //alte Cursor-Box grau überschreiben
-  MagLineF.MLBox.canvas.brush.Style := bsclear;
-  MagLineF.MLBox.canvas.pen.color := clgray;
-  MagLineF.MLBox.Canvas.Rectangle(cursorx * extentx, cursory * extenty, (cursorx + 1) * extentx + 1, (cursory + 1) * extenty + 1);
+  MagLineForm.MLBox.canvas.brush.Style := bsclear;
+  MagLineForm.MLBox.canvas.pen.color := clgray;
+  MagLineForm.MLBox.Canvas.Rectangle(cursorx * extentx, cursory * extenty, (cursorx + 1) * extentx + 1, (cursory + 1) * extenty + 1);
 end;
 
 procedure showcursor;
 begin
   ;
   //neuer Cursor anzeigen
-  MagLineF.MLBox.canvas.brush.Style := bsclear;
-  MagLineF.MLBox.canvas.pen.color := clblue;
-  MagLineF.MLBox.Canvas.Rectangle(cursorx * extentx, cursory * extenty, (cursorx + 1) * extentx + 1, (cursory + 1) * extenty + 1);
+  MagLineForm.MLBox.canvas.brush.Style := bsclear;
+  MagLineForm.MLBox.canvas.pen.color := clblue;
+  MagLineForm.MLBox.Canvas.Rectangle(cursorx * extentx, cursory * extenty, (cursorx + 1) * extentx + 1, (cursory + 1) * extenty + 1);
 end;
 
-procedure TmaglineF.Button1Click(Sender: TObject);
+procedure TMagLineForm.Button1Click(Sender: TObject);
 var
   datafile: TextFile;
   filename: shortstring;
-  puffer: String;
+  buffer: String;
   index, ml_index: Byte;
 begin
   filename := ExtractFilePath(ParamStr(0)) + 'autoline.ini';
@@ -81,12 +81,12 @@ begin
   rewrite(datafile);
   for index := 0 to IDataItemIndex - 1 do
   begin
-    puffer := '';
+    buffer := '';
     for ml_index := 0 to 8 do
-      puffer := puffer + chr(IData[index].field[ml_index]);
-    puffer := puffer + IntToStr(IData[index].s_dir) + chr(IData[index].s_char);
+      buffer := buffer + chr(IData[index].field[ml_index]);
+    buffer := buffer + IntToStr(IData[index].s_dir) + chr(IData[index].s_char);
 
-    writeln(datafile, puffer);
+    writeln(datafile, buffer);
   end;
   closefile(datafile);
 end;
@@ -96,24 +96,24 @@ var
   index: Byte;
 begin
   //PaintBox lِschen und paint
-  MagLineF.MLBox.Canvas.brush.Style := bssolid;
-  MagLineF.MLBox.Canvas.Font.Color := ClBlack;
-  MagLineF.MLBox.Canvas.FillRect(Rect(0, 0, 3 * extentx, 3 * extenty));
+  MagLineForm.MLBox.Canvas.brush.Style := bssolid;
+  MagLineForm.MLBox.Canvas.Font.Color := ClBlack;
+  MagLineForm.MLBox.Canvas.FillRect(Rect(0, 0, 3 * extentx, 3 * extenty));
   for index := 0 to 8 do
   begin
-    MagLineF.MLBox.Canvas.TextOut(index mod 3 * extentx, index div 3 * extenty, chr(Idata[MagLineF.udindex.Position].field[index]));
+    MagLineForm.MLBox.Canvas.TextOut(index mod 3 * extentx, index div 3 * extenty, chr(Idata[MagLineForm.udindex.Position].field[index]));
   end;
-  MagLineF.startedit.Text := chr(IData[MagLineF.udindex.Position].s_char);
-  MagLineF.RG.ItemIndex := IData[MagLineF.udindex.Position].s_dir;
+  MagLineForm.startedit.Text := chr(IData[MagLineForm.udindex.Position].s_char);
+  MagLineForm.RG.ItemIndex := IData[MagLineForm.udindex.Position].s_dir;
 end;
 
-procedure TmaglineF.Button2Click(Sender: TObject);
+procedure TMagLineForm.Button2Click(Sender: TObject);
 begin
   showIdata;
   GB.SetFocus;
 end;
 
-procedure TmaglineF.MLBoxMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+procedure TMagLineForm.MLBoxMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 begin
   GB.SetFocus;
   MLBoxFocus := True;
@@ -123,7 +123,7 @@ begin
   showcursor;
 end;
 
-procedure TmaglineF.FormKeyPress(Sender: TObject; var Key: Char);
+procedure TMagLineForm.FormKeyPress(Sender: TObject; var Key: Char);
 begin
   if MLBoxFocus then
   begin
@@ -147,25 +147,25 @@ begin
 end;
 
 
-procedure TmaglineF.starteditChange(Sender: TObject);
+procedure TMagLineForm.starteditChange(Sender: TObject);
 begin
   MLBoxFocus := False;
   if length(startedit.Text) > 0 then
     IData[udindex.Position].s_char := Ord(startedit.Text[1]);
 end;
 
-procedure TmaglineF.starteditClick(Sender: TObject);
+procedure TMagLineForm.starteditClick(Sender: TObject);
 begin
   MLBoxFocus := False;
 end;
 
-procedure TmaglineF.RGClick(Sender: TObject);
+procedure TMagLineForm.RGClick(Sender: TObject);
 begin
   MLBoxFocus := False;
   IData[udindex.Position].s_dir := RG.ItemIndex;
 end;
 
-procedure TmaglineF.Button3Click(Sender: TObject);
+procedure TMagLineForm.Button3Click(Sender: TObject);
 var
   x: Byte;
 begin
@@ -184,14 +184,14 @@ begin
   showIdata;
 end;
 
-procedure TmaglineF.FormShow(Sender: TObject);
+procedure TMagLineForm.FormShow(Sender: TObject);
 begin
   udindex.Max := IdataItemIndex - 1;
   showIdata;
   GB.SetFocus;
 end;
 
-procedure TmaglineF.udindexClick(Sender: TObject; Button: TUDBtnType);
+procedure TMagLineForm.udindexClick(Sender: TObject; Button: TUDBtnType);
 begin
   showIdata;
 end;

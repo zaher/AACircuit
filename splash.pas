@@ -10,7 +10,7 @@ uses
   StdCtrls, Buttons, ExtCtrls;
 
 type
-  TsplashF = class(TForm)
+  TSplashForm = class(TForm)
     Image1: TImage;
     BitBtn2: TBitBtn;
     Label2: TLabel;
@@ -24,7 +24,7 @@ type
   end;
 
 var
-  splashF: TsplashF;
+  SplashForm: TSplashForm;
 
 implementation
 

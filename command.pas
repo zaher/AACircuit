@@ -20,9 +20,9 @@ type
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure EditManuallyClick(Sender: TObject);
   private
-    { Private-Deklarationen }
+    { Private declarations }
   public
-    { Public-Deklarationen }
+    { Public declarations }
   end;
 
 var
@@ -36,7 +36,7 @@ uses main;
 
 procedure TcommandF.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  MainForm.neuzeichnen1Click(Sender);
+  MainForm.Redraw1Click(Sender);
 end;
 
 procedure TcommandF.EditManuallyClick(Sender: TObject);
