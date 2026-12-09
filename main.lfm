@@ -1098,6 +1098,13 @@ object mainForm: TmainForm
         GroupIndex = 5
         OnClick = CommandsExpertsonly1Click
       end
+      object N6a: TMenuItem
+        Caption = '-'
+      end
+      object SelectFont1: TMenuItem
+        Caption = 'Select Font...'
+        OnClick = SelectFontClick
+      end
     end
     object Symbol1: TMenuItem
       Caption = 'Symbol'
@@ -1171,6 +1178,7 @@ object mainForm: TmainForm
     Font.Name = 'Courier New'
     MinFontSize = 0
     MaxFontSize = 0
+    Options = [fdFixedPitchOnly]
     left = 728
     top = 232
   end

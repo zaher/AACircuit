@@ -32,6 +32,7 @@ type
     N5: TMenuItem;
     UnDo1: TMenuItem;
     N6: TMenuItem;
+    N6a: TMenuItem;
     neuzeichnen1: TMenuItem;
     N8: TMenuItem;
     Circuitffnen1: TMenuItem;
@@ -55,6 +56,7 @@ type
     N4: TMenuItem;
     CommandsExpertsonly1: TMenuItem;
     Druckereinstellungen1: TMenuItem;
+    SelectFont1: TMenuItem;
     FontDialog1: TFontDialog;
     openASC: TOpenDialog;
     N10: TMenuItem;
@@ -179,6 +181,7 @@ type
     procedure size2Click(Sender: TObject);
     procedure size4Click(Sender: TObject);
     procedure size3Click(Sender: TObject);
+    procedure SelectFontClick(Sender: TObject);
   private
     procedure CMMouseEnter(var Message: TMessage); message CM_MOUSEENTER;
     procedure CMMouseLeave(var Message: TMessage); message CM_MOUSELEAVE;
@@ -259,6 +262,45 @@ uses component, scanmemo, command, clipBformunit, selection, splash,
 
 {$R *.lfm}
 {$R cursors.RES}
+
+function GetUserDataDir: String;
+var
+  DirPath: String;
+begin
+  {$IFDEF WIN32}
+  DirPath := GetEnvironmentVariable('APPDATA') + '\AACircuit';
+  {$ELSE}
+  DirPath := GetEnvironmentVariable('HOME') + '/.config/AACircuit';
+  {$ENDIF}
+  if not DirectoryExists(DirPath) then
+    MkDir(DirPath);
+  Result := IncludeTrailingPathDelimiter(DirPath);
+end;
+
+procedure SaveFontToIni(const FontName: String);
+var
+  Ini: TIniFile;
+begin
+  Ini := TIniFile.Create(GetUserDataDir + 'settings.ini');
+  try
+    Ini.WriteString('Font', 'Name', FontName);
+  finally
+    Ini.Free;
+  end;
+end;
+
+procedure LoadFontFromIni(var FontName: String);
+var
+  Ini: TIniFile;
+begin
+  FontName := '';
+  Ini := TIniFile.Create(GetUserDataDir + 'settings.ini');
+  try
+    FontName := Ini.ReadString('Font', 'Name', 'Courier');
+  finally
+    Ini.Free;
+  end;
+end;
 
 procedure gridrasterRECT(x1, y1, x2, y2: Integer);
 var
@@ -2278,9 +2320,20 @@ begin
 end;
 
 procedure TmainForm.FormShow(Sender: TObject);
+var
+  SavedFontName: String;
 begin
   ClipBForm.loadDialog.InitialDir := ExtractFilePath(ParamStr(0)) + 'Big_Sym\';
   openAAC.InitialDir := ExtractFilePath(ParamStr(0));
+
+  // Load saved font preference from user data folder
+  LoadFontFromIni(SavedFontName);
+  if SavedFontName <> '' then
+    PaintBox1.Canvas.Font.Name := SavedFontName;
+  // Sync FontDialog to current paintbox font so both share the same state
+  FontDialog1.Font.Name := PaintBox1.Canvas.Font.Name;
+  FontDialog1.Font.Size := PaintBox1.Canvas.Font.Size;
+
   extentx := paintbox1.Canvas.textextent('H').cx;
   extenty := paintbox1.Canvas.textextent('H').cy;
 
@@ -3048,7 +3101,22 @@ end;
 
 procedure TmainForm.Druckereinstellungen1Click(Sender: TObject);
 begin
-  fontdialog1.Execute;
+  FontDialog1.Font := PaintBox1.Canvas.Font;
+  if FontDialog1.Execute then
+  begin
+    PaintBox1.Canvas.Font.Name := FontDialog1.Font.Name;
+    PaintBox1.Canvas.Font.Size := FontDialog1.Font.Size;
+    extentx := PaintBox1.Canvas.TextExtent('H').cx;
+    extenty := PaintBox1.Canvas.TextExtent('H').cy;
+    SetPaintBox;
+    SaveFontToIni(PaintBox1.Canvas.Font.Name);
+    mrefresh;
+  end;
+end;
+
+procedure TmainForm.SelectFontClick(Sender: TObject);
+begin
+  Druckereinstellungen1Click(Sender);
 end;
 
 procedure TmainForm.selectBClick(Sender: TObject);
