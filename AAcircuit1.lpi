@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CONFIG>
   <ProjectOptions>
-    <Version Value="10"/>
+    <Version Value="12"/>
     <PathDelim Value="\"/>
     <General>
       <Flags>
@@ -9,9 +9,9 @@
         <MainUnitHasCreateFormStatements Value="False"/>
         <MainUnitHasTitleStatement Value="False"/>
         <MainUnitHasScaledStatement Value="False"/>
+        <CompatibilityMode Value="True"/>
       </Flags>
       <SessionStorage Value="InProjectDir"/>
-      <MainUnit Value="0"/>
       <Title Value="AAcircuit"/>
       <UseAppBundle Value="False"/>
       <ResourceType Value="res"/>
@@ -23,9 +23,10 @@
       <Version Value="2"/>
     </PublishOptions>
     <RunParams>
-      <local>
-        <FormatVersion Value="1"/>
-      </local>
+      <FormatVersion Value="2"/>
+      <Modes Count="1">
+        <Mode0 Name="default"/>
+      </Modes>
     </RunParams>
     <RequiredPackages Count="2">
       <Item1>
@@ -50,27 +51,37 @@
       <Unit2>
         <Filename Value="component.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="Seditform"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit2>
       <Unit3>
         <Filename Value="scanmemo.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="sresult"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit3>
       <Unit4>
         <Filename Value="command.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="commandF"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit4>
       <Unit5>
         <Filename Value="clipBformunit.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="clipbForm"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit5>
       <Unit6>
         <Filename Value="selection.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="selectform"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit6>
       <Unit7>
         <Filename Value="splash.pas"/>
@@ -82,7 +93,9 @@
       <Unit8>
         <Filename Value="magline.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="maglineF"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit8>
       <Unit9>
         <Filename Value="ImportASC.pas"/>
