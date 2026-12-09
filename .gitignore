@@ -1,0 +1,30 @@
+# Executables
+*.exe
+
+# Lazarus / FPC IDE session files
+*.lps
+*.lps.lock
+
+# Backup files
+*.bak
+*.bak.*
+
+# Compiled unit / object files
+*.o
+*.ppu
+*.obj
+*.compiled
+*.or
+*.out
+
+# Linked resource files
+*.link.res
+*.res
+
+# Build output directory
+lib/
+backup/
+
+# Windows thumbnail cache
+Thumbs.db
+desktop.ini
