@@ -8,13 +8,18 @@ interface
 uses
   LCLIntf, LCLType, LMessages,
   Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, StdCtrls,
+  Clipbrd, //clipBformunit,
   ExtCtrls, INIFiles, Buttons, Math, Menus, ComCtrls, Printers,
   PrintersDlgs;
 
 function LoadASC(const filename: String): Boolean;
 
 type
+
+  { TmainForm }
+
   TmainForm = class(TForm)
+    loadDialog: TOpenDialog;
     SaveDialog1: TSaveDialog;
     MainMenu1: TMainMenu;
     DF1: TMenuItem;
@@ -162,7 +167,6 @@ type
     procedure TextmodeBClick(Sender: TObject);
     procedure pasteclipBClick(Sender: TObject);
     procedure CommandsExpertsonly1Click(Sender: TObject);
-    procedure loadpasteBClick(Sender: TObject);
     procedure PrinterSetup1Click(Sender: TObject);
     procedure selectBClick(Sender: TObject);
     procedure ImportASCtoLTSpice1Click(Sender: TObject);
@@ -257,7 +261,8 @@ const
 
 implementation
 
-uses component, scanmemo, command, clipBformunit, selection, splash,
+uses
+  component, scanmemo, command, selection, splash,
   magline, ImportASC;
 
 {$R *.lfm}
@@ -356,7 +361,7 @@ begin
   gridrasterrect(0, 0, matrixX - 1, matrixY - 1);
 end;
 
-procedure mRectRefresh(x1, y1, x2, y2: Smallint);
+procedure MatrixRectRefresh(x1, y1, x2, y2: Smallint);
 var
   x, y, temp: Byte;
 begin
@@ -403,18 +408,18 @@ begin
 
 end;
 
-procedure mrefresh;
+procedure MatrixRefresh;
 begin
-  mRectRefresh(0, 0, matrixx - 1, matrixy - 1);
+  MatrixRectRefresh(0, 0, matrixx - 1, matrixy - 1);
 end;
 
 procedure mboxrefresh;
 // overwrite box as created by rect or select
 begin
-  mrectrefresh(rectx, recty, mouseXSave, recty);
-  mrectrefresh(rectx, mouseYSave, mouseXSave, mouseYSave);
-  mrectrefresh(rectx, recty, rectx, mouseYSave);
-  mrectrefresh(mouseXSave, recty, mouseXSave, mouseYSave);
+  MatrixRectRefresh(rectx, recty, mouseXSave, recty);
+  MatrixRectRefresh(rectx, mouseYSave, mouseXSave, mouseYSave);
+  MatrixRectRefresh(rectx, recty, rectx, mouseYSave);
+  MatrixRectRefresh(mouseXSave, recty, mouseXSave, mouseYSave);
 end;
 
 procedure PlaceEditorText;
@@ -433,19 +438,19 @@ end;
 procedure modeChangeRefresh;
 begin
   if compmode then
-    mrectrefresh(mouseXSave, mouseYSave, mouseXSave + compx, mouseYSave + compy);
+    MatrixRectRefresh(mouseXSave, mouseYSave, mouseXSave + compx, mouseYSave + compy);
   if (not firstPoint1) and (Iline or Dline or NLine) then
-    mrectrefresh(linex1, liney1, mouseX, mouseY);
+    MatrixRectRefresh(linex1, liney1, mouseX, mouseY);
   if (not rectFirstPoint) and (rectmode or selectmode) then
     mboxrefresh;
   if (InsertRow or deleteRow) then
-    mrectrefresh(0, mouseYSave, matrixX, mouseYSave + 1);
+    MatrixRectRefresh(0, mouseYSave, matrixX, mouseYSave + 1);
   if (InsertCol or deleteCol) then
-    mrectrefresh(mouseXSave, 0, mouseXSave + 1, MatrixY);
+    MatrixRectRefresh(mouseXSave, 0, mouseXSave + 1, MatrixY);
   if textmode then
-    mrectrefresh(mouseXSave, mouseYSave, mouseXSave + length(MainForm.textedit.Text), mouseYSave);
+    MatrixRectRefresh(mouseXSave, mouseYSave, mouseXSave + length(MainForm.textedit.Text), mouseYSave);
   if charmode then
-    mrectrefresh(mouseXSave, mouseYSave, mouseXSave, mouseYSave);
+    MatrixRectRefresh(mouseXSave, mouseYSave, mouseXSave, mouseYSave);
   if editmode then
     PlaceEditorText;
 end;
@@ -505,25 +510,30 @@ var
   x, y: Byte;
   temp: Byte;
   stringBuffer: String;
+  ClipboardMemo: TStringList;
 begin
   //showmessage('select left:'+inttostr(selectbox.left)+' top:'+inttostr(selectbox.top)+' right:'+inttostr(selectbox.right)+' bottom:'+inttostr(selectbox.bottom));
-  ClipboardForm.ClipboardMemo.Clear;
-  for y := selectbox.Top to selectbox.Bottom do
-  begin
-    stringBuffer := '';
-    for x := selectbox.Left to selectbox.Right do
+  ClipboardMemo := TStringList.Create;
+  try
+    for y := selectbox.Top to selectbox.Bottom do
     begin
-      temp := matrix[x, y];
-      if temp = 0 then
-        temp := 32;
-      stringBuffer := stringBuffer + chr(temp);
+      stringBuffer := '';
+      for x := selectbox.Left to selectbox.Right do
+      begin
+        temp := matrix[x, y];
+        if temp = 0 then
+          temp := 32;
+        stringBuffer := stringBuffer + chr(temp);
+      end;
+      ClipboardMemo.Add(stringBuffer);  //temp);
     end;
-    ClipboardForm.ClipboardMemo.Lines.Add(stringBuffer);  //temp);
+    //selectbox.filled:=True;
+    //selectmode:=false;
+    //pastemode:=True;
+    //MainForm.PaintBox1MouseMove(MainForm,[],1,1);
+  finally
+    ClipboardMemo.Free;
   end;
-  //selectbox.filled:=True;
-  //selectmode:=false;
-  //pastemode:=True;
-  //MainForm.PaintBox1MouseMove(MainForm,[],1,1);
 end;
 
 procedure getcompdata(const memoline: Shortstring; var memocomp, memoori, mx, my: Byte; var mirroredChar: Char);
@@ -676,14 +686,14 @@ begin
           MainForm.paintbox1.Canvas.TextOut((mx + Xchar) * extentx, my * extenty, Text[xChar + 1]);
 end;
 
-procedure DrawfromClipBMemo(const mx, my: Byte);
+procedure DrawfromClipBMemo(ClipboardMemo: TStringList; const mx, my: Byte);
 var
   lineIndex: Word;
 begin
-  if ClipboardForm.ClipboardMemo.Lines.Count > 0 then
-    for lineIndex := 0 to ClipboardForm.ClipboardMemo.Lines.Count-1 do
+  if ClipboardMemo.Count > 0 then
+    for lineIndex := 0 to ClipboardMemo.Count-1 do
     begin
-      DrawText(ClipboardForm.ClipboardMemo.Lines[lineIndex], mx, my + lineIndex);
+      DrawText(ClipboardMemo[lineIndex], mx, my + lineIndex);
     end;
 end;
 
@@ -1608,7 +1618,7 @@ begin
       for x := selectbox.Left to selectbox.Right do
         for y := selectbox.Top to selectbox.Bottom do
           matrix[x, y] := 0;
-      mrectrefresh(selectbox.left, selectbox.top, selectbox.right, selectbox.bottom);
+      MatrixRectRefresh(selectbox.left, selectbox.top, selectbox.right, selectbox.bottom);
     end;
     if selectbox.mode = 2 then // copy
     begin
@@ -1732,6 +1742,7 @@ var
   mx, my: Byte;
   lineIndex: Byte;
   mirroredChar: Char;
+  ClipboardMemo: TStringList;
 begin
   if (x >= 0) and (y >= 0) and (x < PaintBox1.Width) and (y < PaintBox1.Height) then
   begin
@@ -1746,7 +1757,7 @@ begin
     begin
       // overwrite old edit cursor position
       PlaceEditorText;
-      mRectRefresh(Text_Editor.x, Text_Editor.y, Text_Editor.x, Text_Editor.y);
+      MatrixRectRefresh(Text_Editor.x, Text_Editor.y, Text_Editor.x, Text_Editor.y);
       Text_Editor.x := mouseX;
       Text_Editor.Y := mouseY;
       Text_Editor.left := mouseX;
@@ -1760,7 +1771,7 @@ begin
     begin
       //Redraw1Click(sender);
       modeChangeRefresh;
-      //mrefresh;
+      //MatrixRefresh;
       firstPoint1 := True;
       secondPoint1 := False;
     end;
@@ -1803,7 +1814,7 @@ begin
           matrix[mx, mouseY] := 0;
         end;
         commandF.memo2.Lines.Add('IROW:' + IntToStr(mouseY));
-        mrectrefresh(0, mouseY, MatrixX - 1, MatrixY - 1);
+        MatrixRectRefresh(0, mouseY, MatrixX - 1, MatrixY - 1);
       end;
       if deleteROW then
       begin
@@ -1814,7 +1825,7 @@ begin
           matrix[mx, matrixY - 1] := 0;
         end;
         commandF.memo2.Lines.Add('DROW:' + IntToStr(mouseY));
-        mrectrefresh(0, mouseY, MatrixX - 1, MatrixY - 1);
+        MatrixRectRefresh(0, mouseY, MatrixX - 1, MatrixY - 1);
       end;
       if insertCOL then
       begin
@@ -1825,7 +1836,7 @@ begin
           matrix[mouseX, my] := 0;
         end;
         commandF.memo2.Lines.Add('ICOL:' + IntToStr(mouseX));
-        mrectrefresh(mouseX, 0, MatrixX - 1, MatrixY - 1);
+        MatrixRectRefresh(mouseX, 0, MatrixX - 1, MatrixY - 1);
       end;
       if deleteCOL then
       begin
@@ -1836,8 +1847,8 @@ begin
           matrix[matrixX - 1, my] := 0;
         end;
         commandF.memo2.Lines.Add('DCOL:' + IntToStr(mouseX));
-        //mrefresh;
-        mrectrefresh(mouseX, 0, MatrixX - 1, MatrixY - 1);
+        //MatrixRefresh;
+        MatrixRectRefresh(mouseX, 0, MatrixX - 1, MatrixY - 1);
       end;
       if insertROW or deleteROW or insertCOL or deleteCOL then
         MainForm.PaintBox1MouseMove(MainForm, [], mouseX * extentx, mouseY * extenty);
@@ -1895,7 +1906,7 @@ begin
             selectbox.mode := SelectForm.showmodal;
             if Selectbox.mode = 4 then
             begin
-              mrefresh;
+              MatrixRefresh;
               MainForm.selectBClick(Sender);
             end;
           end
@@ -1942,18 +1953,24 @@ begin
       end;
       if pastemode and not selectmode then
       begin
-        if ClipboardForm.ClipboardMemo.Lines.Count > 0 then
-        for lineIndex := 0 to ClipboardForm.ClipboardMemo.Lines.Count - 1 do
-        begin
-          tempText := ClipboardForm.ClipboardMemo.Lines[lineIndex];
-          if length(tempText) > 0 then
+        ClipboardMemo := TStringList.Create;
+        try
+          if ClipboardMemo.Count > 0 then
+          for lineIndex := 0 to ClipboardMemo.Count - 1 do
           begin
-            for mx := mouseX to mouseX + length(tempText) - 1 do
-              if (mx < MatrixX) and (mouseY + lineIndex < MatrixY) then
-                if not ((selectbox.transparent) and (tempText[mx - mouseX + 1] = chr(32))) then
-                  matrix[mx, mouseY + lineIndex] := Ord(tempText[mx - mouseX + 1]);
-            commandF.memo2.Lines.Add('text:' + tempText + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY + lineIndex));
+            tempText := ClipboardMemo[lineIndex];
+            if length(tempText) > 0 then
+            begin
+              for mx := mouseX to mouseX + length(tempText) - 1 do
+                if (mx < MatrixX) and (mouseY + lineIndex < MatrixY) then
+                  if not ((selectbox.transparent) and (tempText[mx - mouseX + 1] = chr(32))) then
+                    matrix[mx, mouseY + lineIndex] := Ord(tempText[mx - mouseX + 1]);
+              commandF.memo2.Lines.Add('text:' + tempText + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY + lineIndex));
+            end;
           end;
+
+        finally
+          FreeAndNil(ClipboardMemo);
         end;
       end;
     end;
@@ -2166,18 +2183,18 @@ begin
     begin
       if compmode then
       begin
-        mRectRefresh(mouseXSave, mouseYSave, mouseXSave + compx - 1, mouseYSave + compy - 1);
+        MatrixRectRefresh(mouseXSave, mouseYSave, mouseXSave + compx - 1, mouseYSave + compy - 1);
         comppaint(mouseX, mouseY, False);
         gridrasterrect(refreshbox.left, refreshbox.top, refreshbox.right, refreshbox.bottom);
       end;
       if charmode then
       begin
-        mRectRefresh(mouseXSave, mouseYSave, mouseXSave + 1, mouseYSave + 1);
+        MatrixRectRefresh(mouseXSave, mouseYSave, mouseXSave + 1, mouseYSave + 1);
         paintbox1.Canvas.TextOut(mouseX * extentx, mouseY * extenty, chr(tempchar));
       end;
       if textmode then
       begin
-        mRectrefresh(mouseXSave, mouseYSave, mouseXSave + length(tempText), mouseYSave);
+        MatrixRectRefresh(mouseXSave, mouseYSave, mouseXSave + length(tempText), mouseYSave);
         DrawText(tempText, mouseX, mouseY);
       end;
       if insertROW or deleteROW then
@@ -2224,19 +2241,19 @@ begin
       end;
       if NLine and not firstPoint1 then
       begin
-        mrectrefresh(0, mouseYSave, matrixX, mouseYSave);
-        mrectrefresh(mouseXSave, 0, mouseXSave, matrixY);
-        mrectrefresh(0, liney1, matrixX, liney1);
-        mrectrefresh(linex1, 0, linex1, matrixY);
+        MatrixRectRefresh(0, mouseYSave, matrixX, mouseYSave);
+        MatrixRectRefresh(mouseXSave, 0, mouseXSave, matrixY);
+        MatrixRectRefresh(0, liney1, matrixX, liney1);
+        MatrixRectRefresh(linex1, 0, linex1, matrixY);
 
         SimpleLinePaint(linex1, liney1, mouseX, mouseY, normalLineChar, False);
       end;
       if Iline and not firstPoint1 then
       begin
-        mrectrefresh(0, mouseYSave, matrixX, mouseYSave);
-        mrectrefresh(mouseXSave, 0, mouseXSave, matrixY);
-        mrectrefresh(0, liney1, matrixX, liney1);
-        mrectrefresh(linex1, 0, linex1, matrixY);
+        MatrixRectRefresh(0, mouseYSave, matrixX, mouseYSave);
+        MatrixRectRefresh(mouseXSave, 0, mouseXSave, matrixY);
+        MatrixRectRefresh(0, liney1, matrixX, liney1);
+        MatrixRectRefresh(linex1, 0, linex1, matrixY);
 
         //ilinepaint(linex1,liney1,mouseX,mouseY,false);
         //weg wegen iline2
@@ -2245,18 +2262,18 @@ begin
       end;
       if Dline and not firstPoint1 then
       begin
-        mrectrefresh(linex1, liney1, mouseXSave, mouseYSave);
+        MatrixRectRefresh(linex1, liney1, mouseXSave, mouseYSave);
         DLinePaint(linex1, liney1, mouseX, mouseY, False);
       end;
       if pastemode then
       begin
-        mrefresh;
-        DrawfromClipBMemo(mouseX, mouseY);
+        MatrixRefresh;
+        //DrawfromClipBMemo(mouseX, mouseY);
       end;
       if selectmode and selectbox.rect_coord then
       begin
-        mrectrefresh(mouseXSave, mouseYSave, mouseXSave + selectbox.right - selectbox.left, mouseYSave + selectbox.bottom - selectbox.top);
-        DrawfromClipBMemo(mouseX, mouseY);
+        MatrixRectRefresh(mouseXSave, mouseYSave, mouseXSave + selectbox.right - selectbox.left, mouseYSave + selectbox.bottom - selectbox.top);
+        //DrawfromClipBMemo(mouseX, mouseY);
       end;
     end;
     mouseXSave := mouseX;
@@ -2298,7 +2315,7 @@ begin
       if length(Text_Editor.Text) < 255 then
         Text_Editor.Text := Text_Editor.Text + key;
       matrix[Text_Editor.X, Text_Editor.Y] := Ord(key);
-      mrectrefresh(Text_Editor.X, Text_Editor.Y, Text_Editor.X, Text_Editor.Y);
+      MatrixRectRefresh(Text_Editor.X, Text_Editor.Y, Text_Editor.X, Text_Editor.Y);
       if Text_Editor.X < Matrixx - 1 then
         Inc(Text_Editor.x);
     end;
@@ -2333,9 +2350,7 @@ procedure TmainForm.FormShow(Sender: TObject);
 var
   SavedFontName: String;
 begin
-  ClipboardForm.loadDialog.InitialDir := ExtractFilePath(ParamStr(0)) + 'Big_Sym\';
   openAAC.InitialDir := ExtractFilePath(ParamStr(0));
-
   // Load saved font preference from user data folder
   LoadFontFromIni(SavedFontName);
   if SavedFontName <> '' then
@@ -2352,9 +2367,7 @@ begin
 
   listbox1.ItemIndex := 0;
   ListBox1click(Sender);
-  mrefresh;
-  if not ((ParamStr(1)) = ('/nolicense')) then
-    SplashForm.Showmodal;
+  MatrixRefresh;
 end;
 
 procedure TmainForm.CopytoClipClick(Sender: TObject);
@@ -2362,43 +2375,47 @@ var
   x, y, temp, lineCountCut, emptyCount: Byte;
   stringBuffer: String;
   lineEmpty: Boolean;
+  ClipboardMemo: TStringList;
 begin
-  ClipboardForm.ClipboardMemo.Clear;
-  lineCountCut := 0;
-  for y := 0 to MatrixY - 1 do
-  begin
-    stringBuffer := '';
-    lineEmpty := True;
-    emptyCount := 0;
-    for x := 0 to MatrixX - 1 do
+  ClipboardMemo := TStringList.Create;
+  try
+    ClipboardMemo.Clear;
+    lineCountCut := 0;
+    for y := 0 to MatrixY - 1 do
     begin
-      temp := matrix[x, y];
-      if temp = 0 then
-        temp := 32;
-      if temp = 32 then
-        Inc(emptyCount)
-      else
+      stringBuffer := '';
+      lineEmpty := True;
+      emptyCount := 0;
+      for x := 0 to MatrixX - 1 do
       begin
-        lineEmpty := False;
-        emptyCount := 0;
+        temp := matrix[x, y];
+        if temp = 0 then
+          temp := 32;
+        if temp = 32 then
+          Inc(emptyCount)
+        else
+        begin
+          lineEmpty := False;
+          emptyCount := 0;
+        end;
+        //paintbox1.Canvas.TextOut(x*extentx,y+extenty,chr(temp));   do not remember why...
+        stringBuffer := stringBuffer + chr(temp);
       end;
-      //paintbox1.Canvas.TextOut(x*extentx,y+extenty,chr(temp));   do not remember why...
-      stringBuffer := stringBuffer + chr(temp);
+      stringBuffer := copy(stringBuffer, 1, matrixX - emptyCount);
+      if lineEmpty then
+        Inc(lineCountCut)
+      else
+        lineCountCut := 0;
+      ClipboardMemo.Add(stringBuffer);
     end;
-    stringBuffer := copy(stringBuffer, 1, matrixX - emptyCount);
-    if lineEmpty then
-      Inc(lineCountCut)
-    else
-      lineCountCut := 0;
-    ClipboardForm.ClipboardMemo.Lines.Add(stringBuffer);
+    // cut unnecessary lines at the end
+    for x := ClipboardMemo.Count -1 downto ClipboardMemo.Count - lineCountCut -1 do
+      ClipboardMemo.Delete(x);
+    ClipboardMemo.Add('(created by AACircuit ' + version + ' www.tech-chat.de)');
+    Clipboard.AsText := ClipboardMemo.Text;
+  finally
+    FreeAndNil(ClipboardMemo);
   end;
-  // cut unnecessary lines at the end
-  for x := ClipboardForm.ClipboardMemo.Lines.Count -1 downto ClipboardForm.ClipboardMemo.Lines.Count - lineCountCut -1 do
-    ClipboardForm.ClipboardMemo.Lines.Delete(x);
-  ClipboardForm.ClipboardMemo.Lines.Add('(created by AACircuit ' + version + ' www.tech-chat.de)');
-  ClipboardForm.ClipboardMemo.SelectAll;
-  ClipboardForm.ClipboardMemo.CopyToClipboard;
-  ClipboardForm.ClipboardMemo.SelLength := 0;
 end;
 
 procedure TmainForm.FormCreate(Sender: TObject);
@@ -2537,7 +2554,7 @@ end;
 procedure TmainForm.TempCharButtonClick(Sender: TObject);
 begin
   ResetAllModes;
-  // mrefresh;
+  // MatrixRefresh;
   charmode := True;
   tempchar := Ord((Sender as TButton).Caption[1]);
 end;
@@ -2590,23 +2607,30 @@ begin
   begin
     fillchar(matrix, sizeof(matrix), #0);
     commandF.memo2.Clear;
-    mrefresh;
+    MatrixRefresh;
   end;
 end;
 
 procedure TmainForm.Open1Click(Sender: TObject);
+var
+  aFile: TStringList;
 begin
-  ClipboardForm.ShowModal;
-  if ClipboardForm.ModalResult = mrYes then
+  if LoadDialog.Execute then
   begin
-    fillchar(matrix, sizeof(matrix), #0);
-    commandF.memo2.Clear;
-    edited := False;
-    ResetALLModes;
-    pastemode := True;
-    MainForm.PaintBox1MouseMove(MainForm, [], 1, 1);
-    MainForm.PaintBox1MouseDown(Sender, mbleft, [], 1, 1);
-    MainForm.ListBox1Click(Sender);
+    aFile := TStringList.Create;
+    try
+      aFile.LoadFromFile(LoadDialog.FileName);
+      fillchar(matrix, sizeof(matrix), #0);
+      commandF.memo2.Clear;
+      edited := False;
+      ResetALLModes;
+      pastemode := True;
+      MainForm.PaintBox1MouseMove(MainForm, [], 1, 1);
+      MainForm.PaintBox1MouseDown(Sender, mbleft, [], 1, 1);
+      MainForm.ListBox1Click(Sender);
+    finally
+        aFile.Free;
+    end;
   end;
 end;
 
@@ -2840,7 +2864,7 @@ begin
         DLinePaint(mx, my, mx2, my2, True);
       end;
     end;
-  mrefresh;
+  MatrixRefresh;
 end;
 
 procedure TmainForm.SaveCircuitAs1Click(Sender: TObject);
@@ -2876,7 +2900,7 @@ end;
 procedure TmainForm.moveBClick(Sender: TObject);
 begin
   if compmode then
-    mrectrefresh(mouseXSave, mouseYSave, mouseXSave + compx, mouseYSave + compy);
+    MatrixRectRefresh(mouseXSave, mouseYSave, mouseXSave + compx, mouseYSave + compy);
   ResetAllModes;
   movemode := True;
 end;
@@ -2899,7 +2923,7 @@ end;
 
 procedure TmainForm.PaintBox1Paint(Sender: TObject);
 begin
-  mrefresh;
+  MatrixRefresh;
 end;
 
 procedure TmainForm.e1Click(Sender: TObject);
@@ -2981,7 +3005,7 @@ begin
       else
         PlaceEditorText;
       // clear old cursor position
-      mrectrefresh(Text_Editor.X, Text_Editor.Y, Text_Editor.X, Text_Editor.Y);
+      MatrixRectRefresh(Text_Editor.X, Text_Editor.Y, Text_Editor.X, Text_Editor.Y);
       blink.Enabled := False;
     end;
     if (key = VK_UP) and (Text_Editor.y > 0) then
@@ -3058,7 +3082,7 @@ begin
     if Text_Editor.blink then
       drawcursor
     else
-      mrectrefresh(Text_Editor.X, Text_Editor.Y, Text_Editor.X, Text_Editor.Y);
+      MatrixRectRefresh(Text_Editor.X, Text_Editor.Y, Text_Editor.X, Text_Editor.Y);
     Text_Editor.blink := not Text_Editor.blink;
   end;
 end;
@@ -3085,23 +3109,11 @@ procedure TmainForm.pasteclipBClick(Sender: TObject);
 begin
   ResetALLModes;
   pastemode := True;
-  ClipboardForm.ClipboardMemo.Clear;
-  ClipboardForm.ClipboardMemo.PasteFromClipboard;
 end;
 
 procedure TmainForm.CommandsExpertsonly1Click(Sender: TObject);
 begin
   commandf.Show;
-end;
-
-procedure TmainForm.loadpasteBClick(Sender: TObject);
-begin
-  ClipboardForm.showmodal;
-  if ClipboardForm.ModalResult = mrYes then
-  begin
-    ResetALLModes;
-    pastemode := True;
-  end;
 end;
 
 procedure TmainForm.PrinterSetup1Click(Sender: TObject);
@@ -3115,7 +3127,7 @@ begin
     extenty := PaintBox1.Canvas.TextExtent('H').cy;
     SetPaintBox;
     SaveFontToIni(PaintBox1.Canvas.Font.Name);
-    mrefresh;
+    MatrixRefresh;
   end;
 end;
 
@@ -3129,7 +3141,6 @@ begin
   // TODO handle selectbox transparency correctly
   //Buttons wurden entfernt
   ResetAllModes;
-  ClipboardForm.ClipboardMemo.Clear;
   Selectmode := True;
   firstPoint1 := True;
   rectFirstPoint := True;
@@ -3154,7 +3165,7 @@ begin
     Result := True;
     fillchar(matrix, sizeof(matrix), #0);
     commandF.memo2.Clear;
-    mrefresh;
+    MatrixRefresh;
     firstcomp := True;
     xmin := 0;
     xmax := 0;
@@ -3339,7 +3350,10 @@ end;
 
 procedure TmainForm.licenceandcredits1Click(Sender: TObject);
 begin
-  SplashForm.showmodal;
+  with TSplashForm.Create(Application) do
+    begin
+      ShowModal; //Auto free
+    end;
 end;
 
 procedure TmainForm.visitHomepage1Click(Sender: TObject);

@@ -10,6 +10,9 @@ uses
   StdCtrls, Buttons, ExtCtrls;
 
 type
+
+  { TSplashForm }
+
   TSplashForm = class(TForm)
     Image1: TImage;
     BitBtn2: TBitBtn;
@@ -19,15 +22,20 @@ type
     Label3: TLabel;
     Label4: TLabel;
     Label5: TLabel;
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
   private
   public
   end;
 
-var
-  SplashForm: TSplashForm;
-
 implementation
 
 {$R *.lfm}
+
+{ TSplashForm }
+
+procedure TSplashForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  CloseAction := caFree;
+end;
 
 end.

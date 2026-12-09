@@ -13,6 +13,8 @@ uses
   magline in 'magline.pas' {MagLineForm},
   ImportASC in 'ImportASC.pas';
 
+{$R *.res}
+
 begin
   Application.Initialize;
   Application.Title := 'AACircuit 1.28.7 beta';
@@ -23,7 +25,6 @@ begin
   Application.CreateForm(TcommandF, commandF);
   Application.CreateForm(TClipboardForm, ClipboardForm);
   Application.CreateForm(TSelectForm, SelectForm);
-  Application.CreateForm(TSplashForm, SplashForm);
   Application.CreateForm(TMagLineForm, MagLineForm);
   Application.Run;
 end.

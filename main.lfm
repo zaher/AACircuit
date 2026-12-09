@@ -941,7 +941,6 @@ object mainForm: TmainForm
       ParentShowHint = False
       ShowHint = True
       TabOrder = 2
-      OnClick = loadpasteBClick
     end
   end
   object SaveDialog1: TSaveDialog
@@ -1020,7 +1019,6 @@ object mainForm: TmainForm
       end
       object ASCIILoadFileAndPaste1: TMenuItem
         Caption = 'Load ASCII from file and paste'
-        OnClick = loadpasteBClick
       end
       object CopyClipboardToDrawing1: TMenuItem
         Caption = 'PASTE: Zwischenablage auf die Zeichenflنche kopieren...'
@@ -1188,5 +1186,10 @@ object mainForm: TmainForm
     Options = []
     Left = 728
     Top = 360
+  end
+  object loadDialog: TOpenDialog
+    Filter = 'Textfile *.txt|*.txt|all files , alle Dateien *.*|*.*'
+    Left = 712
+    Top = 136
   end
 end
