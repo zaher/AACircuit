@@ -24,7 +24,7 @@ object mainForm: TmainForm
   object SBar: TStatusBar
     Left = 0
     Height = 23
-    Top = 550
+    Top = 570
     Width = 803
     Panels = <    
       item
@@ -58,13 +58,13 @@ object mainForm: TmainForm
   end
   object SB: TScrollBox
     Left = 31
-    Height = 518
+    Height = 538
     Top = 32
     Width = 600
     HorzScrollBar.Page = 525
     VertScrollBar.Page = 453
     Align = alClient
-    ClientHeight = 514
+    ClientHeight = 534
     ClientWidth = 596
     TabOrder = 1
     object PaintBox1: TPaintBox
@@ -85,12 +85,12 @@ object mainForm: TmainForm
   end
   object Panel1: TPanel
     Left = 631
-    Height = 518
+    Height = 538
     Top = 32
     Width = 172
     Align = alRight
     Alignment = taLeftJustify
-    ClientHeight = 518
+    ClientHeight = 538
     ClientWidth = 172
     TabOrder = 2
     object SpeedButton8: TSpeedButton
@@ -482,7 +482,7 @@ object mainForm: TmainForm
     end
     object ListBox1: TListBox
       Left = 34
-      Height = 516
+      Height = 536
       Top = 1
       Width = 137
       Align = alRight
@@ -683,11 +683,11 @@ object mainForm: TmainForm
   end
   object Panel3: TPanel
     Left = 0
-    Height = 518
+    Height = 538
     Top = 32
     Width = 31
     Align = alLeft
-    ClientHeight = 518
+    ClientHeight = 538
     ClientWidth = 31
     TabOrder = 4
     object e1: TSpeedButton

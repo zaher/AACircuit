@@ -41,7 +41,7 @@ begin
     ClipboardForm.ClipboardMemo.Lines.LoadFromFile(LoadDialog.filename);
     // Limit to max 100 lines
     if ClipboardForm.ClipboardMemo.Lines.Count > 100 then
-      for x := 100 to ClipboardForm.ClipboardMemo.Lines.Count do
+      for x := 100 to ClipboardForm.ClipboardMemo.Lines.Count - 1 do
         ClipboardForm.ClipboardMemo.Lines.Delete(100);
   end
   else

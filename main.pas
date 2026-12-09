@@ -534,7 +534,7 @@ begin
   try
     scan := 6;
     memocomp := 0;
-    while (memoline[scan] <> ',') do
+    while (memoline[scan] <> ',') and (scan <= length(memoline)) do
       Inc(scan);
     temp := copy(memoline, 6, scan - 6);
     if temp = '' then
@@ -542,7 +542,7 @@ begin
     memocomp := StrToInt(temp);
     Inc(scan);
     lastscan := scan;
-    while (memoline[scan] <> ',') do
+    while (memoline[scan] <> ',') and (scan <= length(memoline)) do
       Inc(scan);
     temp := copy(memoline, lastscan, scan - lastscan);
     if temp = '' then
@@ -550,7 +550,7 @@ begin
     memoori := StrToInt(temp);
     Inc(scan);
     lastscan := scan;
-    while (memoline[scan] <> ',') do
+    while (memoline[scan] <> ',') and (scan <= length(memoline)) do
       Inc(scan);
     temp := copy(memoline, lastscan, scan - lastscan);
     if temp = '' then
@@ -558,7 +558,7 @@ begin
     mx := StrToInt(temp);
     Inc(scan);
     lastscan := scan;
-    while (memoline[scan] <> ',') do
+    while (memoline[scan] <> ',') and (scan <= length(memoline)) do
       Inc(scan);
     my := StrToInt(copy(memoline, lastscan, scan - lastscan));
     Inc(scan);
@@ -578,22 +578,22 @@ var
   scan, lastscan: Byte;
 begin
   scan := 6;
-  while (memoline[scan] <> ',') do
+  while (memoline[scan] <> ',') and (scan <= length(memoline)) do
     Inc(scan);
   memocomp := StrToInt(copy(memoline, 6, scan - 6));
   Inc(scan);
   lastscan := scan;
-  while (memoline[scan] <> ',') do
+  while (memoline[scan] <> ',') and (scan <= length(memoline)) do
     Inc(scan);
   mx := StrToInt(copy(memoline, lastscan, scan - lastscan));
   Inc(scan);
   lastscan := scan;
-  while (memoline[scan] <> ',') do
+  while (memoline[scan] <> ',') and (scan <= length(memoline)) do
     Inc(scan);
   my := StrToInt(copy(memoline, lastscan, scan - lastscan));
   Inc(scan);
   lastscan := scan;
-  while (memoline[scan] <> ',') do
+  while (memoline[scan] <> ',') and (scan <= length(memoline)) do
     Inc(scan);
   mx2 := StrToInt(copy(memoline, lastscan, scan - lastscan));
   Inc(scan);
@@ -619,11 +619,15 @@ begin
       Inc(scan);
     if memoline[scan] = ',' then
     begin
-      commaindex[commacount] := scan;
+      if commacount < 20 then
+        commaindex[commacount] := scan;
       Inc(scan);
       Inc(commacount);
     end;
   until scan = length(memoline);
+  if commacount = 0 then
+    scan := length(memoline)
+  else
   if commacount > 2 then
     scan := commaindex[commacount - 2]
   else
@@ -631,7 +635,7 @@ begin
   mtext := copy(memoline, 6, scan - 6);
   Inc(scan);
   lastscan := scan;
-  while (memoline[scan] <> ',') do
+  while (memoline[scan] <> ',') and (scan <= length(memoline)) do
     Inc(scan);
   mx := StrToInt(copy(memoline, lastscan, scan - lastscan));
   Inc(scan);
@@ -646,12 +650,12 @@ var
   scan, lastscan: Byte;
 begin
   scan := 6;
-  while (memoline[scan] <> ',') do
+  while (memoline[scan] <> ',') and (scan <= length(memoline)) do
     Inc(scan);
   memocomp := StrToInt(copy(memoline, 6, scan - 6));
   Inc(scan);
   lastscan := scan;
-  while (memoline[scan] <> ',') do
+  while (memoline[scan] <> ',') and (scan <= length(memoline)) do
     Inc(scan);
   mx := StrToInt(copy(memoline, lastscan, scan - lastscan));
   Inc(scan);
@@ -667,7 +671,7 @@ var
 begin
   if length(Text) > 0 then
     for xchar := 0 to length(Text) - 1 do
-      if ((mx + xchar) < (matrixx - 1)) then
+      if ((mx + xchar) < matrixx) then
         if not ((selectbox.transparent) and (Text[xChar + 1] = CHR(32))) then // if transparent, do not draw spaces
           MainForm.paintbox1.Canvas.TextOut((mx + Xchar) * extentx, my * extenty, Text[xChar + 1]);
 end;
@@ -676,20 +680,21 @@ procedure DrawfromClipBMemo(const mx, my: Byte);
 var
   lineIndex: Word;
 begin
-  for lineIndex := 0 to ClipboardForm.ClipboardMemo.Lines.Count do
-  begin
-    DrawText(ClipboardForm.ClipboardMemo.Lines[lineIndex], mx, my + lineIndex);
-  end;
+  if ClipboardForm.ClipboardMemo.Lines.Count > 0 then
+    for lineIndex := 0 to ClipboardForm.ClipboardMemo.Lines.Count-1 do
+    begin
+      DrawText(ClipboardForm.ClipboardMemo.Lines[lineIndex], mx, my + lineIndex);
+    end;
 end;
 
 procedure lrectangle(x1, y1, x2, y2: Byte; toArray: Boolean);
 var
   mx, my, temp: Byte;
 begin
-  if x2 > MatrixX then
-    x2 := MatrixX;
-  if y2 > MatrixY then
-    y2 := MatrixY;
+  if x2 > MatrixX - 1 then
+    x2 := MatrixX - 1;
+  if y2 > MatrixY - 1 then
+    y2 := MatrixY - 1;
   if x1 > x2 then
   begin
     temp := x2;
@@ -1058,6 +1063,8 @@ var
   dx, dy, s_dir: Shortint;
 begin
   s_dir := 0;
+  dir := 0;
+  se_c := 32;
   dx := x2 - x1;
   dy := y2 - y1;
 
@@ -1616,8 +1623,9 @@ end;
 
 procedure circuitscan(x, y: Byte; Sender: TObject);
 var
-  mlindex: Byte;
-  memocomp, memoori, mx, my, mx2, my2, modalindex, scan, delindex: Byte;
+  mlindex: Integer;
+  memocomp, memoori, mx, my, mx2, my2: Byte;
+  modalindex, scan, delindex: Integer;
   mirroredChar: Char;
   found, morefound, compfound, linefound, textfound: Boolean;
   LBline, mline, Text: shortstring;
@@ -1730,10 +1738,10 @@ begin
     edited := True;
     mouseX := trunc(x / extentx);
     mouseY := trunc(y / extenty);
-    if mouseX > matrixX then
-      mouseX := matrixX;
-    if mouseY > matrixY then
-      mouseY := matrixy;
+    if mouseX > matrixX - 1 then
+      mouseX := matrixX - 1;
+    if mouseY > matrixY - 1 then
+      mouseY := matrixy - 1;
     if editmode then
     begin
       // overwrite old edit cursor position
@@ -1934,7 +1942,8 @@ begin
       end;
       if pastemode and not selectmode then
       begin
-        for lineIndex := 0 to ClipboardForm.ClipboardMemo.Lines.Count do
+        if ClipboardForm.ClipboardMemo.Lines.Count > 0 then
+        for lineIndex := 0 to ClipboardForm.ClipboardMemo.Lines.Count - 1 do
         begin
           tempText := ClipboardForm.ClipboardMemo.Lines[lineIndex];
           if length(tempText) > 0 then
@@ -2286,7 +2295,8 @@ begin
         Text_Editor.coherent := True;
         Text_Editor.left := Text_Editor.x;
       end;
-      Text_Editor.Text := Text_Editor.Text + key;
+      if length(Text_Editor.Text) < 255 then
+        Text_Editor.Text := Text_Editor.Text + key;
       matrix[Text_Editor.X, Text_Editor.Y] := Ord(key);
       mrectrefresh(Text_Editor.X, Text_Editor.Y, Text_Editor.X, Text_Editor.Y);
       if Text_Editor.X < Matrixx - 1 then
@@ -2383,7 +2393,7 @@ begin
     ClipboardForm.ClipboardMemo.Lines.Add(stringBuffer);
   end;
   // cut unnecessary lines at the end
-  for x := ClipboardForm.ClipboardMemo.Lines.Count downto ClipboardForm.ClipboardMemo.Lines.Count - lineCountCut do
+  for x := ClipboardForm.ClipboardMemo.Lines.Count -1 downto ClipboardForm.ClipboardMemo.Lines.Count - lineCountCut -1 do
     ClipboardForm.ClipboardMemo.Lines.Delete(x);
   ClipboardForm.ClipboardMemo.Lines.Add('(created by AACircuit ' + version + ' www.tech-chat.de)');
   ClipboardForm.ClipboardMemo.SelectAll;
@@ -2684,7 +2694,8 @@ end;
 
 procedure TmainForm.UnDo1Click(Sender: TObject);
 begin
-  commandF.memo2.Lines.Delete(commandF.memo2.Lines.Count - 1);
+  if commandF.memo2.Lines.Count > 0 then
+    commandF.memo2.Lines.Delete(commandF.memo2.Lines.Count - 1);
   Redraw1Click(Sender);
 end;
 
