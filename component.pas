@@ -75,7 +75,7 @@ uses main;
 
 procedure ClearCursor;
 begin
-  //alte Cursor-Box grau überschreiben
+  // overwrite old cursor box in gray
   SymbolEditorForm.pb.canvas.brush.Style := bsclear;
   SymbolEditorForm.pb.canvas.pen.color := clgray;
   SymbolEditorForm.pb.Canvas.Rectangle(cursorx * extentx, cursory * extenty, (cursorx + 1) * extentx + 1, (cursory + 1) * extenty + 1);
@@ -84,7 +84,7 @@ end;
 procedure showcursor;
 begin
   ;
-  //neuer Cursor anzeigen
+  // show new cursor
   SymbolEditorForm.pb.canvas.brush.Style := bsclear;
   SymbolEditorForm.pb.canvas.pen.color := clblue;
   SymbolEditorForm.pb.Canvas.Rectangle(cursorx * extentx, cursory * extenty, (cursorx + 1) * extentx + 1, (cursory + 1) * extenty + 1);
@@ -94,7 +94,7 @@ procedure ShowSymbol(const compindex: Integer; var Target: TPaintBox);
 var
   ori, x, y, temp: Byte;
 begin
-  //PaintBox lِschen und Symbol in allen Ausrichtungen zeichen
+  // clear PaintBox and draw symbol in all orientations
   SymbolEditorForm.PB.Canvas.Font.Color := ClBlack;
   Target.Canvas.FillRect(Rect(0, 0, MatrixX * extentx, MatrixY * extenty));
   for ori := 1 to 4 do
@@ -181,8 +181,8 @@ procedure InsertAndShowKey(const Key: Char);
 var
   ori, cy: Byte;
 begin
-  ori := trunc(CursorY / CompY); //ori aus der cursorposition berechnen
-  cy := CursorY - (ori * CompY);   //relativer Y-Cursor im Symbol berechnen
+  ori := trunc(CursorY / CompY); // calculate ori from cursor position
+  cy := CursorY - (ori * CompY);   // calculate relative Y cursor within symbol
   Comp[SymbolEditorForm.listbox1.ItemIndex + 1, ori + 1, CursorX, cy] := Ord(key);
   SymbolEditorForm.PB.canvas.brush.style := bssolid;
   SymbolEditorForm.PB.canvas.pen.color := clblack;
@@ -216,13 +216,13 @@ var
 begin
   PBFocus := True;
   ClearCursor;
-  //neue Cursorposition berechnen
+  // calculate new cursor position
   cursorx := trunc(x / extentx);
   cursory := trunc(y / extenty);
   if getPP or getPPM then
   begin
     PickPoints := PickPointList.Items[SymbolEditorForm.listbox1.ItemIndex];
-    ori := trunc(CursorY / CompY); //ori aus der cursorposition berechnen
+    ori := trunc(CursorY / CompY); // calculate ori from cursor position
     if getPP then
     begin
       if (FindComponent('L' + IntToStr(ori + 1) + 'x') as TLabel).Tag = 0 then

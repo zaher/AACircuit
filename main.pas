@@ -247,7 +247,7 @@ var
   MatrixX, MatrixY: Byte;
 
 const
-  IDataMAXItems = 20; //maximal 20 Eintrنge siehe auch array oben
+  IDataMAXItems = 20; // max 20 entries, see also array above
   AdvCursor1 = 1;
   AdvCursor2 = 2;
   AdvCursor3 = 3;
@@ -316,18 +316,18 @@ begin
     x2 := MatrixX;
   if y2 > MatrixY then
     y2 := MatrixY;
-  MainForm.paintbox1.Canvas.pen.Color := $E0E0E0;  //Raster clwhite
-  for x := x1 to x2 do     //vertikale Linien
+  MainForm.paintbox1.Canvas.pen.Color := $E0E0E0;  // grid clwhite
+  for x := x1 to x2 do     // vertical lines
   begin
     MainForm.paintbox1.Canvas.MoveTo(x * extentx, y1 * extenty);
     MainForm.paintbox1.Canvas.LineTo(x * extentx, y2 * extenty);
   end;
-  for y := y1 to y2 do     //horizontale Linien
+  for y := y1 to y2 do     // horizontal lines
   begin
     MainForm.paintbox1.Canvas.MoveTo(x1 * extentx, y * extenty);
     MainForm.paintbox1.Canvas.LineTo(x2 * extentx, y * extenty);
   end;
-  //schwarze Rنnder nachzeichnen
+  // redraw black borders
   MainForm.Paintbox1.Canvas.pen.Color := clblack;
   if x1 = 0 then
   begin
@@ -409,7 +409,7 @@ begin
 end;
 
 procedure mboxrefresh;
-//box wie sie bei rect oder select entsteht überschreiben
+// overwrite box as created by rect or select
 begin
   mrectrefresh(rectx, recty, mouseXSave, recty);
   mrectrefresh(rectx, mouseYSave, mouseXSave, mouseYSave);
@@ -420,10 +420,10 @@ end;
 procedure PlaceEditorText;
 begin
   if Text_Editor.coherent then
-  begin  //es wurde ein Text eingegeben
-    if length(Text_Editor.Text) = 1 then  //einzelner Buchstabe
+  begin  // a text was entered
+    if length(Text_Editor.Text) = 1 then  // single character
       commandF.memo2.Lines.Add('char:' + IntToStr(Ord(Text_Editor.Text[1])) + ',' + IntToStr(Text_Editor.Left) + ',' + IntToStr(Text_Editor.Y));
-    if length(Text_Editor.Text) > 1 then  //zusammenhنngender Text
+    if length(Text_Editor.Text) > 1 then  // contiguous text
       commandF.memo2.Lines.Add('text:' + Text_Editor.Text + ',' + IntToStr(Text_Editor.left) + ',' + IntToStr(Text_Editor.y));
     Text_Editor.Text := '';
     Text_Editor.coherent := False;
@@ -668,7 +668,7 @@ begin
   if length(Text) > 0 then
     for xchar := 0 to length(Text) - 1 do
       if ((mx + xchar) < (matrixx - 1)) then
-        if not ((selectbox.transparent) and (Text[xChar + 1] = CHR(32))) then //wenn transparent leerzeichen nicht zeichnen
+        if not ((selectbox.transparent) and (Text[xChar + 1] = CHR(32))) then // if transparent, do not draw spaces
           MainForm.paintbox1.Canvas.TextOut((mx + Xchar) * extentx, my * extenty, Text[xChar + 1]);
 end;
 
@@ -760,7 +760,7 @@ begin
   dx := x2 - x1;
   dy := y2 - y1;
   if (abs(dy) >= abs(dx)) then
-  begin //senkrechte linie zeichnen
+  begin // draw vertical line
     lchar := '|';
     if dy > 0 then
     begin
@@ -780,7 +780,7 @@ begin
     end;
   end
   else
-  begin //waagerechte linie zeichnen
+  begin // draw horizontal line
     lchar := '-';
     if dx > 0 then
     begin
@@ -799,7 +799,7 @@ begin
         matrix[xy, y1] := Ord(lchar);
     end;
   end;
-  // Anfang- und End-Char zeichnen
+  // draw start and end char
   if ((lineTyp = 39) and (lchar = '|')) then
   begin
     if dy > 0 then
@@ -814,12 +814,12 @@ begin
     end;
   end
   else
-  if lineTyp = 0 then   //normale Linie
+  if lineTyp = 0 then   // normal line
   begin
     startc := Ord(lchar);
     endc := startc;
   end
-  else // o oder  + als start end...
+  else // o or + as start end...
   begin
     startc := lineTyp;
     endc := lineTyp;
@@ -852,8 +852,8 @@ begin
   y2p := y2 * extentY + ExtentY div 2;
   dyp := y1p - y2p;
   dxp := x2p - x1p;
-  senkrecht := (x1 = x2);  //senkrechte Linie
-  waagerecht := (y1 = y2); //waagerechte Linie
+  senkrecht := (x1 = x2);  // vertical line
+  waagerecht := (y1 = y2); // horizontal line
   m_deg := 0;
   m := 0;
   if not senkrecht then
@@ -1012,7 +1012,7 @@ begin
   end;
   if abs(dx) > 1 then
     for temp := startv + 1 to endv - 1 do
-    begin //horizontale linie zeichnen
+    begin // draw horizontal line
       if matrix[temp, top] = 124 then
         p_char := ')'
       else
@@ -1033,7 +1033,7 @@ begin
   end;
   if abs(dy) > 1 then
     for temp := startv + 1 to endv - 1 do
-    begin //vertikale linie zeichnen
+    begin // draw vertical line
       if matrix[left, temp] = 45 then
         p_char := ')'
       else
@@ -1042,7 +1042,7 @@ begin
       if toArray then
         matrix[left, temp] := Ord(p_char);
     end;
-  //Eckzeichen
+  // corner char
   if ((dir = 0) and (abs(dy) > 0)) or ((dir = 1) and (abs(dx) > 0)) then  // is there even a corner?
     // If (abs(dx)>0) Then  // is there even a corner?
   begin
@@ -1106,10 +1106,10 @@ end;
 
 procedure ILinepaint(const x1, y1, x2, y2: Byte; const toArray: Boolean);
 var
-  // alte MagLine, wegen abwنrtscompatibilitنt noch vorhanden
+  // old MagLine, still present for backwards compatibility
   mx, my, temp, xdiv, ydiv, eckx, ecky, SEcount: Byte;
   startC, endC, eckC: Char;
-  startr: 1..2; //Startrichtung 1=oben/unten  2=rechts/links
+  startr: 1..2; // start direction 1=up/down  2=right/left
 begin
   MainForm.SBar.Panels[5].Text := '';
   Startc := '#';
@@ -1127,7 +1127,7 @@ begin
     ydiv := y2 - y1
   else
     ydiv := y1 - y2;  //Diffenernz y
-  // nichts drumherum     // geprüft
+  // nothing around it     // checked
   if (matrix[x1 - 1, y1] = 0) and (matrix[x1 + 1, y1] = 0) and (matrix[x1, y1 - 1] = 0) and (matrix[x1, y1 + 1] = 0) then
   begin
     if xdiv > ydiv then
@@ -1248,20 +1248,20 @@ begin
   {AND NOT (matrix[x1,y1-1]=ord('|'))} then
   begin
     Startc := 'o';
-    startr := 1; //oben/unten
-    MainForm.SBar.Panels[5].Text := 'links und recht - , oben kein |';
+    startr := 1; // up/down
+    MainForm.SBar.Panels[5].Text := 'left and right -, top no |';
     Inc(SECount);
   end;
-  // oben und unten | , links kein -
+  // top and bottom |, left no -
   if (matrix[x1, y1 - 1] = Ord('|')) and (matrix[x1, y1 + 1] = Ord('|'))
   {AND NOT (matrix[x1,y1-1]=ord('|'))} then
   begin
     Startc := 'o';
-    startr := 2; //oben/unten
-    MainForm.SBar.Panels[5].Text := 'oben und unten | , links kein -';
+    startr := 2; // up/down
+    MainForm.SBar.Panels[5].Text := 'top and bottom |, left no -';
     Inc(SECount);
   end;
-  // links oder rechts o
+  // left or right o
   if (matrix[x1 - 1, y1] = Ord('o')) or (matrix[x1 + 1, y1] = Ord('o')) then
   begin
     startr := 2;
@@ -1269,7 +1269,7 @@ begin
     MainForm.SBar.Panels[5].Text := 'S:lVr=o;';
     Inc(SECount);
   end;
-  // oben oder unten o
+  // top or bottom o
   if (matrix[x1, y1 - 1] = Ord('o')) or (matrix[x1, y1 + 1] = Ord('o')) then
   begin
     startr := 1;
@@ -1279,17 +1279,17 @@ begin
   end;
 
   // End Char
-  // nichts drumherum
+  // nothing around it
   if (matrix[x2 - 1, y2] = 0) and (matrix[x2 + 1, y2] = 0) and (matrix[x2, y2 - 1] = 0) and (matrix[x2, y2 + 1] = 0) then
   begin
-    if startr = 1 then  // Startrichtung oben/unten
+    if startr = 1 then  // start direction up/down
     begin
       if (x1 = x2) then
         EndC := '|'
       else
         EndC := '-';
     end;
-    if startr = 2 then  // Startrichtung linksrechts
+    if startr = 2 then  // start direction left/right
     begin
       if (y1 = y2) then
         EndC := '-'
@@ -1299,7 +1299,7 @@ begin
     MainForm.SBar.Panels[5].Text := MainForm.SBar.Panels[5].Text + 'E:all free';
     Inc(SECount);
   end;
-  // von oben oder unten
+  // from top or bottom
   if ((matrix[x2, y2 - 1] = Ord('|')) or (matrix[x2, y2 + 1] = Ord('|'))) {AND (matrix[x2-1,y2]=0) AND (matrix[x2+1,y2]=0)} then
   begin
     if StartR = 1 then
@@ -1315,7 +1315,7 @@ begin
     MainForm.SBar.Panels[5].Text := MainForm.SBar.Panels[5].Text + 'E:o/u';
     Inc(SECount);
   end;
-  // von links oder rechts
+  // from left or right
   if ((matrix[x2 - 1, y2] = Ord('-')) or (matrix[x2 + 1, y2] = Ord('-'))) and (matrix[x2, y2 - 1] = 0) and (matrix[x2, y2 + 1] = 0) then
   begin
     if StartR = 1 then
@@ -1341,7 +1341,7 @@ begin
     Inc(SECount);
     MainForm.SBar.Panels[5].Text := MainForm.SBar.Panels[5].Text + 'END:l/r';
   end;
-  // links UND rechts -
+  // left AND right -
   if (matrix[x2 - 1, y2] = Ord('-')) and (matrix[x2 + 1, y2] = Ord('-')) then
   begin
     if ((StartR = 1) and (x1 = x2)) or ((StartR = 2) and (y1 <> y2)) then
@@ -1349,7 +1349,7 @@ begin
     Inc(SECount);
   end;
 
-  //generell, wenn EndC noch # ist
+  // generally, if EndC is still #
   if Endc = '#' then
   begin
     if StartR = 1 then
@@ -1363,7 +1363,7 @@ begin
       else
         EndC := '-';
   end;
-  //generell, wenn StartC noch # ist
+  // generally, if StartC is still #
   if Startc = '#' then
   begin
     if StartR = 1 then
@@ -1373,7 +1373,7 @@ begin
   end;
 
 
-  //Linie zeichnen
+  // draw line
   if (startr = 1) then
   begin
     mx := x1;
@@ -1454,7 +1454,7 @@ begin
   end;
 
   //  showmessage(startc);
-  // MainForm.paintbox1.Canvas.TextOut(1*extentx,1*extenty,startc);   //als Test
+  // MainForm.paintbox1.Canvas.TextOut(1*extentx,1*extenty,startc);   // as test
   MainForm.SBar.Panels[5].Text := MainForm.SBar.Panels[5].Text + ' ' + IntToStr(SECount);
   MainForm.paintbox1.Canvas.TextOut(eckx * extentx, ecky * extenty, eckC);
   MainForm.paintbox1.Canvas.TextOut(x1 * extentx, y1 * extenty, startc);
@@ -1546,7 +1546,7 @@ begin
       found := (linefound or rectfound or compfound or textfound or charfound);
       p1inRect := (mx >= selectbox.Left) and (mx <= selectbox.Right) and (my >= selectbox.Top) and (my <= selectbox.Bottom);
       p2inRect := (mx2 >= selectbox.Left) and (mx2 <= selectbox.Right) and (my2 >= selectbox.Top) and (my2 <= selectbox.Bottom);
-      if found and (p1inRect or p2inRect) then    //Comp,text,linie in selectbox gefunden
+      if found and (p1inRect or p2inRect) then    // comp, text, line found in selectbox
       begin
         if p1inRect then
         begin
@@ -1561,9 +1561,9 @@ begin
 
         if selectbox.mode = 3 then //delete;
           commandF.memo2.Lines.Delete(mlindex);
-        if (selectbox.mode = 1) or (selectbox.mode = 2) then //move oder copy
+        if (selectbox.mode = 1) or (selectbox.mode = 2) then // move or copy
         begin
-          //If selectbox.mode=1 Then //move  bestehende symbole lِschen
+          //If selectbox.mode=1 Then // move, delete existing symbols
           // commandF.memo2.Lines.Delete(mlindex);
           if compfound then
             mline := ('comp:' + IntToStr(memocomp) + ',' + IntToStr(memoori) + ',' +
@@ -1609,7 +1609,7 @@ begin
       mboxrefresh;
     end;
   end;
-  if selectbox.rect_coord and selectbox.target_coord //start und targetFile definiert
+  if selectbox.rect_coord and selectbox.target_coord // start and target defined
   then
     ApplySelectionCommand;
 end;
@@ -1662,7 +1662,7 @@ begin
         if found = True then
           morefound := True;    // multiple overlapping found
         found := True;
-        //showmessage(inttostr(memocomp)+' gefunden');
+        //showmessage(inttostr(memocomp)+' found');
 
       end;
     end;
@@ -1736,7 +1736,7 @@ begin
       mouseY := matrixy;
     if editmode then
     begin
-      //alte EditCursor Position überschreiben
+      // overwrite old edit cursor position
       PlaceEditorText;
       mRectRefresh(Text_Editor.x, Text_Editor.y, Text_Editor.x, Text_Editor.y);
       Text_Editor.x := mouseX;
@@ -1916,7 +1916,7 @@ begin
           if Iline then
           begin
             //ILinepaint(linex1,liney1,mouseX,mouseY,True);
-            //weg wegen ilinepaint2
+            // removed due to ilinepaint2
             ILinepaint2(linex1, liney1, mouseX, mouseY, True);
             commandF.memo2.Lines.Add('MagL:1,' + IntToStr(linex1) + ',' + IntToStr(liney1) + ',' + IntToStr(mouseX) + ',' + IntToStr(mouseY));
           end;
@@ -1952,7 +1952,7 @@ begin
 end;
 
 function getPickPoints(const buffer: String; var index: Byte; var X, Y, XM, YM: Shortint): Boolean;
-  //für den IMPORT von LTSpice
+  // for the IMPORT from LTSpice
 begin
   index := 0;
   while ((buffer[index] <> '>') and (index < 30)) do
@@ -2003,7 +2003,7 @@ begin
         IData[index].s_char := Ord(buffer[11]);
         Inc(index);
       end;
-    until EOF(datafile) or (index = IDataMAXItems);    //maximal Eintrنge
+    until EOF(datafile) or (index = IDataMAXItems);    // max entries
     IDataItemIndex := index;
     closefile(datafile);
   end;
@@ -2051,8 +2051,8 @@ begin
       end;
       firstPickPoint := getPickPoints(buffer, CompNameEndIndex, PickPoints^[0].X, PickPoints^[0].Y, PickPoints^[0].XM, PickPoints^[0].YM);
       //if not FirstPickPoint Then dispose(PickPoints);
-      listbox1.Items.Add(copy(buffer, 2, CompNameEndIndex - 2));  //klammern <...> wegschneiden
-      //showmessage(copy(buffer,charindex+1,2)+'    lنnge'+inttostr(length(buffer))+'    charindex'+inttostr(charindex));
+      listbox1.Items.Add(copy(buffer, 2, CompNameEndIndex - 2));  // cut off brackets <...>
+      //showmessage(copy(buffer,charindex+1,2)+'    length'+inttostr(length(buffer))+'    charindex'+inttostr(charindex));
 
       if CheckEraser(buffer) then
         eraser := compindex + 1;
@@ -2100,7 +2100,7 @@ begin
     ShowMessage('Missing file in directory: ' + chr(13) + 'Missing file path:' + chr(13) + ExtractFilePath(ParamStr(0)) + chr(13) + 'Symbol file component1.ini not found...' + chr(13) + 'File component1.ini not found...' + chr(13) + 'Program will close. Program terminates.');
     halt;
   end;
-  listbox1.ItemIndex := 0; // zeiger auf resistor setzten
+  listbox1.ItemIndex := 0; // set pointer to resistor
   listbox1click(Sender);
 end;
 
@@ -2199,14 +2199,14 @@ begin
       end;
       if rectmode and (not rectFirstPoint) then
       begin
-        // rect überschreiben, jede Seite einzeln
+        // overwrite rect, each side individually
         mboxrefresh;
         lrectangle(rectx, recty, mouseX, mouseY, False);
         //gridraster;
       end;
       if (selectmode and not rectFirstPoint and not selectbox.rect_coord) then
       begin
-        // rect überschreiben, jede Seite einzeln
+        // overwrite rect, each side individually
         mboxrefresh;
         MainForm.paintbox1.Canvas.font.Color := clgreen;
         lrectangle(rectx, recty, mouseX, mouseY, False);
@@ -2338,7 +2338,7 @@ begin
   extenty := paintbox1.Canvas.textextent('H').cy;
 
   SetPaintBox;
-  //ListBox1.Height:=Paintbox1.Height; //+commandF.memo2.Height+5; // optisch netter...
+  //ListBox1.Height:=Paintbox1.Height; //+commandF.memo2.Height+5; // looks nicer...
 
   listbox1.ItemIndex := 0;
   ListBox1click(Sender);
@@ -2372,7 +2372,7 @@ begin
         lineEmpty := False;
         emptyCount := 0;
       end;
-      //paintbox1.Canvas.TextOut(x*extentx,y+extenty,chr(temp));   weiك nicht mehr weshalb...
+      //paintbox1.Canvas.TextOut(x*extentx,y+extenty,chr(temp));   do not remember why...
       stringBuffer := stringBuffer + chr(temp);
     end;
     stringBuffer := copy(stringBuffer, 1, matrixX - emptyCount);
@@ -2382,7 +2382,7 @@ begin
       lineCountCut := 0;
     ClipboardForm.ClipboardMemo.Lines.Add(stringBuffer);
   end;
-  // überflüssige Zeilen am Ende abschneiden
+  // cut unnecessary lines at the end
   for x := ClipboardForm.ClipboardMemo.Lines.Count downto ClipboardForm.ClipboardMemo.Lines.Count - lineCountCut do
     ClipboardForm.ClipboardMemo.Lines.Delete(x);
   ClipboardForm.ClipboardMemo.Lines.Add('(created by AACircuit ' + version + ' www.tech-chat.de)');
@@ -2403,8 +2403,8 @@ var
   NewItem: TMenuItem;
 
 begin
-  MatrixX := 72; //felder breite
-  MatrixY := 36; //felder hِhe
+  MatrixX := 72; // fields width
+  MatrixY := 36; // fields height
   Screen.Cursors[AdvCursor1] := LoadCursor(HInstance, 'ADVCROSS1');
   Screen.Cursors[AdvCursor2] := LoadCursor(HInstance, 'ADVCROSS2');
   Screen.Cursors[AdvCursor3] := LoadCursor(HInstance, 'ADVCROSS3');
@@ -2449,7 +2449,7 @@ begin
       end;
       readln(bib, buffer);
     until EOF(bib);
-    mainmenu1.items[4].items[language - 1].Checked := True; // aktivierte language markieren
+    mainmenu1.items[4].items[language - 1].Checked := True; // mark active language
     reset(bib);
     repeat
       readln(bib, buffer);
@@ -2506,7 +2506,7 @@ begin
     end;
     closefile(bib);
   end;
-  MainForm.comploadClick(Sender);  //Symbole laden
+  MainForm.comploadClick(Sender);  // load symbols
   //MainForm.paintbox1.Canvas.Font.Name := 'Courier New';
   //MainForm.paintbox1.Canvas.Font.Name := 'Courier New';
   //MainForm.paintbox1.Canvas.Font.Size := 10;
@@ -2696,7 +2696,7 @@ var
   mirroredChar: Char;
   smiddle: Byte;
 begin
-  //testweise weggemacht wegen load ASCII
+  // temporarily removed due to load ASCII
   fillchar(matrix, sizeof(matrix), #0);
   if commandF.memo2.Lines.Count > 0 then
     for line := 0 to commandF.memo2.Lines.Count - 1 do
@@ -2709,7 +2709,7 @@ begin
         getcompdata(memoline, memocomp, memoori, mx, my, mirroredChar);
         if (mx < MatrixX) and (my < MatrixY) then
         begin
-          if mirroredChar = 's' then //symbol wurde mirrored
+          if mirroredChar = 's' then // symbol was mirrored
           begin
             smiddle := trunc(compx / 2);
             for y := 0 to compy - 1 do
@@ -2835,7 +2835,7 @@ end;
 procedure TmainForm.SaveCircuitAs1Click(Sender: TObject);
 var
   saveFile: TextFile;
-  sline: Byte;      //Memo lineIndex
+  sline: Byte;      // Memo lineIndex
 begin
   if (SaveAAC.Execute) and (not (fileExists(SaveAAC.FileName)) or
     (Application.MessageBox(PChar('File already exists?' + chr(13) + 'Overwrite existing file?'), 'File already exists!', 4 + 16 + mb_DefButton2) = idYes)) then
@@ -2969,7 +2969,7 @@ begin
         Text_Editor.Text := Copy(Text_Editor.Text, 0, Length(Text_Editor.Text) - 1)
       else
         PlaceEditorText;
-      //Alte Cursorposition lِschen
+      // clear old cursor position
       mrectrefresh(Text_Editor.X, Text_Editor.Y, Text_Editor.X, Text_Editor.Y);
       blink.Enabled := False;
     end;
@@ -3054,7 +3054,7 @@ end;
 
 procedure TmainForm.editModeBClick(Sender: TObject);
 begin
-  //ToDo Refresh mit Raster nachschauen
+  // TODO check refresh with grid
   Listbox1.SetFocus;
   ResetALLModes;
   Editmode := True;
@@ -3115,7 +3115,7 @@ end;
 
 procedure TmainForm.selectBClick(Sender: TObject);
 begin
-  //ToDo selectbox.transparecy richtig verarbeiten
+  // TODO handle selectbox transparency correctly
   //Buttons wurden entfernt
   ResetAllModes;
   ClipboardForm.ClipboardMemo.Clear;
@@ -3136,7 +3136,7 @@ var
   mirror_char: Char;
   symbol_Name_Value: TPoint;
 begin
-  //neues Verfahren, zuerst alle Symbole/LAbels/Text usw, dann erst wires
+  // new method, first all symbols/labels/text etc., then wires
   Result := False;
   if FileExists(filename) then
   begin
@@ -3185,7 +3185,7 @@ begin
     until EOF(ascfile);
     xmin := xmin - 6;
     ymin := ymin - 1; //kleiner Rand
-    //erst die wires zeichnen
+    // draw the wires first
     reset(ascfile);
     repeat
       readln(ascfile, buffer);
@@ -3196,10 +3196,10 @@ begin
         x2 := (x2 - xmin);
         y2 := (y2 - ymin);
         if ((x >= 0) and (y >= 0) and (x2 >= 0) and (y2 >= 0)) then
-          if (x = x2) or (y = y2) then  //waagerechte oder senkrechte Linie
+          if (x = x2) or (y = y2) then  // horizontal or vertical line
             commandF.memo2.Lines.Add('line:0,' + IntToStr(x) + ',' + IntToStr(y) + ',' + IntToStr(x2) + ',' + IntToStr(y2))
           //commandF.memo2.Lines.Add('MagL:1,'+inttostr(x)+','+inttostr(y)+','+inttostr(x2)+','+inttostr(y2))
-          else //schrنge Linie
+          else // diagonal line
             commandF.memo2.Lines.Add('DirL:0,' + IntToStr(x) + ',' + IntToStr(y) + ',' + IntToStr(x2) + ',' + IntToStr(y2));
       end;
     until EOF(ascfile);
@@ -3284,7 +3284,7 @@ end;
 
 procedure TmainForm.ListBox1KeyPress(Sender: TObject; var Key: Char);
 begin
-  //keine eingabe an die listbox
+  // no input to the listbox
   key := chr(0);
 end;
 
@@ -3351,32 +3351,32 @@ end;
 procedure TmainForm.size1Click(Sender: TObject);
 begin
   size1.Checked := True;
-  MatrixX := 72; //felder breite
-  MatrixY := 36; //felder hِhe
+  MatrixX := 72; // fields width
+  MatrixY := 36; // fields height
   SetPaintBox;
 end;
 
 procedure TmainForm.size2Click(Sender: TObject);
 begin
   size2.Checked := True;
-  MatrixX := 72; //felder breite
-  MatrixY := 49; //felder hِhe
+  MatrixX := 72; // fields width
+  MatrixY := 49; // fields height
   SetPaintBox;
 end;
 
 procedure TmainForm.size4Click(Sender: TObject);
 begin
   size3.Checked := True;
-  MatrixX := 200; //felder breite
-  MatrixY := 70; //felder hِhe
+  MatrixX := 200; // fields width
+  MatrixY := 70; // fields height
   SetPaintBox;
 end;
 
 procedure TmainForm.size3Click(Sender: TObject);
 begin
   size3.Checked := True;
-  MatrixX := 100; //felder breite
-  MatrixY := 49; //felder hِhe
+  MatrixX := 100; // fields width
+  MatrixY := 49; // fields height
   SetPaintBox;
 end;
 

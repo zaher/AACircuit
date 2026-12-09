@@ -54,7 +54,7 @@ uses main;
 
 procedure ClearCursor;
 begin
-  //alte Cursor-Box grau überschreiben
+  // overwrite old cursor box in gray
   MagLineForm.MLBox.canvas.brush.Style := bsclear;
   MagLineForm.MLBox.canvas.pen.color := clgray;
   MagLineForm.MLBox.Canvas.Rectangle(cursorx * extentx, cursory * extenty, (cursorx + 1) * extentx + 1, (cursory + 1) * extenty + 1);
@@ -63,7 +63,7 @@ end;
 procedure showcursor;
 begin
   ;
-  //neuer Cursor anzeigen
+  // show new cursor
   MagLineForm.MLBox.canvas.brush.Style := bsclear;
   MagLineForm.MLBox.canvas.pen.color := clblue;
   MagLineForm.MLBox.Canvas.Rectangle(cursorx * extentx, cursory * extenty, (cursorx + 1) * extentx + 1, (cursory + 1) * extenty + 1);
@@ -95,7 +95,7 @@ procedure ShowIdata;
 var
   index: Byte;
 begin
-  //PaintBox lِschen und paint
+  // clear PaintBox and paint
   MagLineForm.MLBox.Canvas.brush.Style := bssolid;
   MagLineForm.MLBox.Canvas.Font.Color := ClBlack;
   MagLineForm.MLBox.Canvas.FillRect(Rect(0, 0, 3 * extentx, 3 * extenty));

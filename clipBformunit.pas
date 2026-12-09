@@ -39,7 +39,7 @@ begin
   if LoadDialog.Execute then
   begin
     ClipboardForm.ClipboardMemo.Lines.LoadFromFile(LoadDialog.filename);
-    // Auf maximal 100 Zeilen kürzen
+    // Limit to max 100 lines
     if ClipboardForm.ClipboardMemo.Lines.Count > 100 then
       for x := 100 to ClipboardForm.ClipboardMemo.Lines.Count do
         ClipboardForm.ClipboardMemo.Lines.Delete(100);

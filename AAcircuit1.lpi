@@ -51,14 +51,14 @@
       <Unit2>
         <Filename Value="component.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Seditform"/>
+        <ComponentName Value="SymbolEditorForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit2>
       <Unit3>
         <Filename Value="scanmemo.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="sresult"/>
+        <ComponentName Value="ScanResultForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit3>
@@ -72,28 +72,28 @@
       <Unit5>
         <Filename Value="clipBformunit.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="clipbForm"/>
+        <ComponentName Value="ClipboardForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit5>
       <Unit6>
         <Filename Value="selection.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="selectform"/>
+        <ComponentName Value="SelectForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit6>
       <Unit7>
         <Filename Value="splash.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="splashF"/>
+        <ComponentName Value="SplashForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit7>
       <Unit8>
         <Filename Value="magline.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="maglineF"/>
+        <ComponentName Value="MagLineForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit8>
@@ -119,6 +119,9 @@
       </SyntaxOptions>
     </Parsing>
     <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsDwarf3"/>
+      </Debugging>
       <Options>
         <Win32>
           <GraphicApplication Value="True"/>

@@ -5,13 +5,15 @@ object mainForm: TmainForm
   Width = 803
   ActiveControl = SB
   Caption = 'Andys Ascii-circuit v1.28.6 Beta                                                                                        by Andreas Weber'
-  ClientHeight = 573
+  ClientHeight = 593
   ClientWidth = 803
   Font.Color = clWindowText
   Font.Height = -11
   Font.Name = 'MS Sans Serif'
   KeyPreview = True
   Menu = MainMenu1
+  Position = poScreenCenter
+  LCLVersion = '4.99.0.0'
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
@@ -19,8 +21,6 @@ object mainForm: TmainForm
   OnKeyPress = FormKeyPress
   OnPaint = FormPaint
   OnShow = FormShow
-  Position = poScreenCenter
-  LCLVersion = '1.9.0.0'
   object SBar: TStatusBar
     Left = 0
     Height = 23
@@ -114,9 +114,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = SpeedButton8Click
       ShowHint = True
       ParentShowHint = False
+      OnClick = SpeedButton8Click
     end
     object SpeedButton1: TSpeedButton
       Left = 2
@@ -161,9 +161,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = lb1Click
       ShowHint = True
       ParentShowHint = False
+      OnClick = lb1Click
     end
     object lb2: TSpeedButton
       Left = 2
@@ -186,9 +186,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = lb1Click
       ShowHint = True
       ParentShowHint = False
+      OnClick = lb1Click
     end
     object lb3: TSpeedButton
       Left = 2
@@ -211,9 +211,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = lb1Click
       ShowHint = True
       ParentShowHint = False
+      OnClick = lb1Click
     end
     object InsertRowB: TSpeedButton
       Left = 2
@@ -236,9 +236,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFFFFFF00FFFFFFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = InsertRowBClick
       ShowHint = True
       ParentShowHint = False
+      OnClick = InsertRowBClick
     end
     object InsertColB: TSpeedButton
       Left = 2
@@ -261,9 +261,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = InsertColBClick
       ShowHint = True
       ParentShowHint = False
+      OnClick = InsertColBClick
     end
     object moveB: TSpeedButton
       Left = 2
@@ -303,9 +303,9 @@ object mainForm: TmainForm
       }
       Layout = blGlyphTop
       NumGlyphs = 2
-      OnClick = moveBClick
       ShowHint = True
       ParentShowHint = False
+      OnClick = moveBClick
     end
     object lb4: TSpeedButton
       Left = 2
@@ -328,9 +328,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFFFF00FFFFFFFFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = lb1Click
       ShowHint = True
       ParentShowHint = False
+      OnClick = lb1Click
     end
     object SpeedButton7: TSpeedButton
       Left = 2
@@ -353,9 +353,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFF0F0000000000F0FFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = SpeedButton7Click
       ShowHint = True
       ParentShowHint = False
+      OnClick = SpeedButton7Click
     end
     object SpeedButton9: TSpeedButton
       Left = 2
@@ -378,9 +378,9 @@ object mainForm: TmainForm
         3393333333333333333333333999993333333333333333333333
       }
       NumGlyphs = 2
-      OnClick = srClick
       ShowHint = True
       ParentShowHint = False
+      OnClick = srClick
     end
     object SpeedButton10: TSpeedButton
       Left = 2
@@ -403,9 +403,9 @@ object mainForm: TmainForm
         3033333333333333333333333339333333333333333333333333
       }
       NumGlyphs = 2
-      OnClick = ssClick
       ShowHint = True
       ParentShowHint = False
+      OnClick = ssClick
     end
     object DeleteRowB: TSpeedButton
       Left = 2
@@ -428,9 +428,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFF0000000000FFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = DeleteRowBClick
       ShowHint = True
       ParentShowHint = False
+      OnClick = DeleteRowBClick
     end
     object DeleteColB: TSpeedButton
       Left = 2
@@ -453,9 +453,9 @@ object mainForm: TmainForm
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
       }
       NumGlyphs = 2
-      OnClick = DeleteColBClick
       ShowHint = True
       ParentShowHint = False
+      OnClick = DeleteColBClick
     end
     object selectB: TSpeedButton
       Left = 2
@@ -488,10 +488,9 @@ object mainForm: TmainForm
       Align = alRight
       ExtendedSelect = False
       ItemHeight = 0
+      TabOrder = 0
       OnClick = ListBox1Click
       OnKeyPress = ListBox1KeyPress
-      Options = [lboDrawFocusRect]
-      TabOrder = 0
     end
   end
   object Panel2: TPanel
@@ -509,9 +508,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = '+'
-      OnClick = TempCharButtonClick
       TabOrder = 0
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton2: TButton
       Left = 63
@@ -519,9 +518,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = 'o'
-      OnClick = TempCharButtonClick
       TabOrder = 1
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton3: TButton
       Left = 86
@@ -529,9 +528,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = '#'
-      OnClick = TempCharButtonClick
       TabOrder = 2
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton4: TButton
       Left = 109
@@ -539,9 +538,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = '/'
-      OnClick = TempCharButtonClick
       TabOrder = 3
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton5: TButton
       Left = 132
@@ -549,9 +548,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = '\'
-      OnClick = TempCharButtonClick
       TabOrder = 4
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton6: TButton
       Left = 155
@@ -559,9 +558,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = '|'
-      OnClick = TempCharButtonClick
       TabOrder = 5
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton7: TButton
       Left = 178
@@ -569,9 +568,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = '-'
-      OnClick = TempCharButtonClick
       TabOrder = 6
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton8: TButton
       Left = 201
@@ -579,9 +578,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 23
       Caption = '('
-      OnClick = TempCharButtonClick
       TabOrder = 7
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton9: TButton
       Left = 223
@@ -589,9 +588,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = ')'
-      OnClick = TempCharButtonClick
       TabOrder = 8
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object CharButton11: TButton
       Left = 246
@@ -599,8 +598,8 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = ''''
-      OnClick = TempCharButtonClick
       TabOrder = 9
+      OnClick = TempCharButtonClick
     end
     object CharButton12: TButton
       Left = 269
@@ -608,8 +607,8 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = '.'
-      OnClick = TempCharButtonClick
       TabOrder = 10
+      OnClick = TempCharButtonClick
     end
     object CharButton10: TButton
       Left = 292
@@ -617,9 +616,9 @@ object mainForm: TmainForm
       Top = 2
       Width = 24
       Caption = ' '
-      OnClick = TempCharButtonClick
       TabOrder = 11
       TabStop = False
+      OnClick = TempCharButtonClick
     end
     object editModeB: TBitBtn
       Left = 346
@@ -642,10 +641,10 @@ object mainForm: TmainForm
         3055577777555557F7F555000555555999555577755555577755
       }
       NumGlyphs = 2
-      OnClick = editModeBClick
       ParentShowHint = False
       ShowHint = True
       TabOrder = 12
+      OnClick = editModeBClick
     end
     object TextmodeB: TBitBtn
       Left = 434
@@ -669,8 +668,8 @@ object mainForm: TmainForm
       }
       Margin = 2
       NumGlyphs = 2
-      OnClick = TextmodeBClick
       TabOrder = 13
+      OnClick = TextmodeBClick
     end
     object textedit: TEdit
       Left = 492
@@ -889,10 +888,10 @@ object mainForm: TmainForm
         93337FFFF7737777733300000033333333337777773333333333
       }
       NumGlyphs = 2
-      OnClick = CopytoClipClick
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
+      OnClick = CopytoClipClick
     end
     object pasteclipB: TBitBtn
       Left = 0
@@ -914,10 +913,10 @@ object mainForm: TmainForm
         93337777FF777777733370000000073333333777777773333333
       }
       NumGlyphs = 2
-      OnClick = pasteclipBClick
       ParentShowHint = False
       ShowHint = True
       TabOrder = 1
+      OnClick = pasteclipBClick
     end
     object loadpasteB: TBitBtn
       Left = 0
@@ -939,22 +938,22 @@ object mainForm: TmainForm
         3333333773333333333333303333333333333337333333333333
       }
       NumGlyphs = 2
-      OnClick = loadpasteBClick
       ParentShowHint = False
       ShowHint = True
       TabOrder = 2
+      OnClick = loadpasteBClick
     end
   end
   object SaveDialog1: TSaveDialog
     DefaultExt = '.txt'
     FileName = 'unnamed.txt'
     Filter = 'Textfile *.txt|*.txt|all files , alle  Dateien *.*|*.*'
-    left = 728
-    top = 392
+    Left = 728
+    Top = 392
   end
   object MainMenu1: TMainMenu
-    left = 728
-    top = 328
+    Left = 728
+    Top = 328
     object DF1: TMenuItem
       Caption = '&File'
       object New1: TMenuItem
@@ -1151,25 +1150,25 @@ object mainForm: TmainForm
     DefaultExt = '.aac'
     FileName = 'unnamed.aac'
     Filter = 'Andys ASCII Circuits|*.aac'
-    left = 672
-    top = 400
+    Left = 672
+    Top = 400
   end
   object openaac: TOpenDialog
     DefaultExt = '.aac'
     Filter = 'Andys ASCII Circuits [*.aac]|*.aac'
-    left = 672
-    top = 368
+    Left = 672
+    Top = 368
   end
   object PrintDialog1: TPrintDialog
-    left = 728
-    top = 296
+    Left = 728
+    Top = 296
   end
   object Blink: TTimer
     Enabled = False
     Interval = 300
     OnTimer = BlinkTimer
-    left = 728
-    top = 264
+    Left = 728
+    Top = 264
   end
   object FontDialog1: TFontDialog
     Font.CharSet = ANSI_CHARSET
@@ -1179,15 +1178,15 @@ object mainForm: TmainForm
     MinFontSize = 0
     MaxFontSize = 0
     Options = [fdFixedPitchOnly]
-    left = 728
-    top = 232
+    Left = 728
+    Top = 232
   end
   object openASC: TOpenDialog
     DefaultExt = '.asc'
     FileName = 'draft1.asc'
     Filter = 'LT Spice Schematics [*.asc]|*.asc'
     Options = []
-    left = 728
-    top = 360
+    Left = 728
+    Top = 360
   end
 end

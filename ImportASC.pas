@@ -120,7 +120,7 @@ var
  scan,lastscan:byte;
  //o:integer;
 Begin
- //ToDO nicht fertig
+ // TODO not finished
  result:=false;
  If AnsiLowerCase(copy(line,0,6))='window' Then
  Begin
